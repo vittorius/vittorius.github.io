@@ -40,12 +40,12 @@ author = "Viktor Zahorodnii"
 #       {name = "authors"}, # Basic definition: no feed or pagination
 #     ]
 #
-taxonomies = [
-    {name = "tags"},
-    {name = "categories"},
-]
+taxonomies = [{ name = "tags" }, { name = "categories" }]
 
 [markdown]
+# bottom_footnotes = false
+github_alerts = true
+render_emoji = true
 
 [markdown.highlighting]
 theme = "gruvbox-dark-soft"
@@ -57,9 +57,9 @@ theme = "gruvbox-dark-soft"
 # homepage Person JSON-LD. `me = false` keeps an entry out of both (mailto: is
 # not a profile URL).
 links = [
-    { title = "Email", href = "mailto:post.vittorius@gmail.com", me = false },
-    { title = "GitHub", href = "https://github.com/vittorius" },
-    { title = "LinkedIn", href = "https://linkedin.com/in/vittorius" }
+  { title = "Email", href = "mailto:post.vittorius@gmail.com", me = false },
+  { title = "GitHub", href = "https://github.com/vittorius" },
+  { title = "LinkedIn", href = "https://linkedin.com/in/vittorius" },
 ]
 
 # The single static social share card, served for every page. Must be 1200x630.
