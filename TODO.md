@@ -13,11 +13,15 @@
 - [x] Add custom pages (e.g. about-me, projects) deployment
 - [x] Replace the `/about/` and `/projects/` stubs with real content — both are
       thin pages that currently say little
-- [x] Replace the "← Home" backlink on standalone pages with the unified
-      "Posts | Projects | About" header menu shown on every page
+- [x] Replace the "← Home" backlink on standalone pages with the unified "Posts
+      | Projects | About" header menu shown on every page
 - [ ] Switch to short URLs for "about" and "projects" pages (without the
       `/pages/` intermediary)
 - [ ] Verify the site in Google Search Console and Bing Webmaster Tools, and
       submit `https://vittorius.github.io/sitemap.xml`
 - [ ] Core Web Vitals: the `<head>` render-blocks on Google Fonts plus three
       FontAwesome stylesheets, and `minify_html` is off
+
+## "Data Structures Design in Rust" article
+
+- [ ] Style Markdown notes better within the theme palette
