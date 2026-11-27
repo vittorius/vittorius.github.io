@@ -22,4 +22,18 @@
       ],
     },
   },
+  "lsp": {
+    "harper-ls": {
+      "settings": {
+        "harper-ls": {
+          // Use a specific English dialect
+          "linters": {
+            // Disable specific rules
+            // For rule names consult tooltips and https://writewithharper.com/docs/rules
+            "UseTitleCase": false,
+          },
+        },
+      },
+    },
+  },
 }

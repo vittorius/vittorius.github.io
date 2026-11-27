@@ -1,4 +1,2 @@
-words = [
-    "Viktor",
-    "Zahorodnii",
-]
+words = ["Nystrom", "Viktor", "Zahorodnii"]
+ignore_paths = ["**/*"]
