@@ -25,6 +25,6 @@
 ## "Data Structures Design in Rust" article
 
 - [ ] Style Markdown notes better within the theme palette
-- [ ] Style inline code snippets better and more emphasized, especially in the
+- [x] Style inline code snippets better and more emphasized, especially in the
       dark theme
 - [x] AI-review the article for consistency of words and overall clarity

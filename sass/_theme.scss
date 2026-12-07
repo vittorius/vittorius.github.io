@@ -131,6 +131,15 @@ a {
   }
 }
 
+:not(pre) > code {
+  background-color: var(--bg-1);
+  color: var(--fg-1);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 table > thead > tr > :is(th, td) {
   background-color: var(--bg-2);
   color: var(--fg-1);
