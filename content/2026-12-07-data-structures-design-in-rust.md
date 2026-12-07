@@ -1,6 +1,6 @@
 +++
 title = "Data Structures Design in Rust"
-date = 2026-08-27
+date = 2026-12-07
 description = "When should a Rust struct own its data, borrow it, or share it? Building a Lox interpreter helped me work through that choice."
 
 [taxonomies]
