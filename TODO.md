@@ -21,6 +21,15 @@
       submit `https://vittorius.github.io/sitemap.xml`
 - [ ] Core Web Vitals: the `<head>` render-blocks on Google Fonts plus three
       FontAwesome stylesheets, and `minify_html` is off
+- [ ] Create a local workflow (script or AI skill or both) that
+  - [ ] Checks the current date and specifies it in the article file and renames
+        it accordingly
+  - [ ] Verifies that all links in the article are not dead
+  - [ ] Verifies that the 1st article paragraph comes without a heading (i.e.
+        that an article doesn't start with a heading)
+  - [ ] Does all Git branches manipulations: commit to article branch, switch to
+        main, merge article branch to main, switch to gh-pages, rebase onto
+        main, force push to origin's gh-pages
 
 ## "Data Structures Design in Rust" article
 
