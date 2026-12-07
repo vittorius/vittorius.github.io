@@ -27,6 +27,8 @@
   - [ ] Verifies that all links in the article are not dead
   - [ ] Verifies that the 1st article paragraph comes without a heading (i.e.
         that an article doesn't start with a heading)
+  - [x] Generates the OG preview for it using the designated script and
+        configures this OG image for this specific article properly
   - [ ] Does all Git branches manipulations: commit to article branch, switch to
         main, merge article branch to main, switch to gh-pages, rebase onto
         main, force push to origin's gh-pages

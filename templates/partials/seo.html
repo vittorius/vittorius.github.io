@@ -113,7 +113,13 @@
     {%- set_global seo_title = seo_title ~ " (page " ~ paginator.current_index ~ ")" -%}
 {%- endif -%}
 
-{%- set seo_image = get_url(path=config.extra.og_image, trailing_slash=false) -%}
+{%- set seo_image_path = config.extra.og_image -%}
+{%- set seo_image_alt = config.extra.og_image_alt -%}
+{%- if page is defined -%}
+    {%- set seo_image_path = page.extra.og_image | default(value=seo_image_path) -%}
+    {%- set seo_image_alt = page.extra.og_image_alt | default(value=seo_image_alt) -%}
+{%- endif -%}
+{%- set seo_image = get_url(path=seo_image_path, trailing_slash=false) -%}
 
 {#- URLs carry `| safe`. Tera's autoescape turns every `/` into `&#x2F;`, which
     browsers accept in an href but which looks broken in `og:url` and trips
@@ -134,7 +140,7 @@
 <meta property="og:url" content="{{ seo_permalink | safe }}" />
 <meta property="og:locale" content="{{ config.extra.locale }}" />
 <meta property="og:image" content="{{ seo_image | safe }}" />
-<meta property="og:image:alt" content="{{ config.extra.og_image_alt }}" />
+<meta property="og:image:alt" content="{{ seo_image_alt }}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 
@@ -142,7 +148,7 @@
 <meta name="twitter:title" content="{{ seo_title }}" />
 <meta name="twitter:description" content="{{ seo_desc | truncate(length=200, end="…") }}" />
 <meta name="twitter:image" content="{{ seo_image | safe }}" />
-<meta name="twitter:image:alt" content="{{ config.extra.og_image_alt }}" />
+<meta name="twitter:image:alt" content="{{ seo_image_alt }}" />
 
 {%- if page is defined and seo_is_post %}
 <meta property="article:published_time" content="{{ page.date | date(format="%Y-%m-%dT%H:%M:%SZ") }}" />

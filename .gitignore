@@ -8,6 +8,9 @@
 # Prettier
 node_modules/
 
+# Python helper scripts
+__pycache__/
+
 # Zola
 public/
 
