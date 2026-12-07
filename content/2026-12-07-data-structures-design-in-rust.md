@@ -6,6 +6,10 @@ description = "When should a Rust struct own its data, borrow it, or share it? B
 [taxonomies]
 tags = ["rust"]
 categories = ["Rust"]
+
+[extra]
+og_image = "og/2026-12-07-data-structures-design-in-rust.png"
+og_image_alt = "Preview of Data Structures Design in Rust"
 +++
 
 One of the first choices you run into in Rust is the (in)famous one between

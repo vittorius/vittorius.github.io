@@ -68,7 +68,7 @@ links = [
   { title = "LinkedIn", href = "https://linkedin.com/in/vittorius" },
 ]
 
-# The single static social share card, served for every page. Must be 1200x630.
+# Default social share card; articles may override it in [extra]. Must be 1200x630.
 og_image = "og-default.png"
 og_image_alt = "A journey of thousand miles — a blog about software engineering and everything else"
 

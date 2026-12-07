@@ -16,7 +16,7 @@
     /categories/* pages have no inbound links anywhere on the site.
 -#}
 {% block content %}
-<article class="p-article">
+<article class="p-article" data-source-path="{{ page.relative_path }}">
   <header>
     <h1>{{ page.title | markdown | striptags }}</h1>
     {#- Standalone pages under content/pages/ carry no date, so they get no
