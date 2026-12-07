@@ -83,14 +83,25 @@ inactivity resets the choice; a legacy `theme` value with no timestamp is
 treated as stale and cleared on first load. The check lives in the pre-paint
 head script so the revert applies before first paint (no flash).
 
-**Code blocks do not follow the toggle.** `zola.toml`'s
-`[markdown.highlighting] theme = "gruvbox-dark-soft"` bakes colors into inline
-`style` attributes, so they stay dark in both modes; this was a deliberate scope
-cut. Making them adaptive needs class-based highlighting and two generated
-stylesheets that share class names with no scoping. Also unverified: whether
-`[markdown.highlighting] theme` is even a valid Zola 0.22 key (classic Zola used
-`[markdown] highlight_theme`) — if it is silently ignored, code blocks aren't
-highlighted at all today.
+**Code blocks follow the toggle.** Zola 0.22.1 uses class-based Giallo
+highlighting with the local `highlighting/nano-light.json` TextMate theme in
+light mode and built-in `gruvbox-dark-soft` in dark mode. The base layout loads
+`giallo-light.css` and `giallo-dark.css`; `setSyntaxTheme` switches their media
+conditions before paint and on explicit toggles. Without JS they follow the OS.
+`add_color_scheme = false` keeps highlighting from changing the page palette.
+
+The Nano Light source is Gael PHILIPPE's Zed Nano theme:
+https://gist.github.com/vittorius/b3e79b4843a377b5e1e1ceb253ba170b
+The author's overrides make doc comments gray and TODO/INFO/WARN/ERROR labels
+plus the remainder of their comment line blue/green/gold/red. Small injection
+grammars in `highlighting/` retain the built-in Rust grammar while adding these
+comment scopes and italic primitive types. Literal colors belong in the
+TextMate theme; surrounding site styles still belong in `sass/_theme.scss`.
+
+Zola 0.22.1 generates the two CSS files in `static/` only if they are missing.
+They are generated assets, ignored by Git: **remove both `static/giallo-*.css`
+after editing the highlighting theme**, then build again to regenerate them.
+Fresh CI checkouts generate them automatically. Keep the JSON sources tracked.
 
 ## Architecture: how the theme is overridden
 

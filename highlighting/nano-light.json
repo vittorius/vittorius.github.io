@@ -1,0 +1,94 @@
+{
+  "name": "Nano Light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#ffffff",
+    "editor.foreground": "#36464e"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "settings": {
+        "foreground": "#9eafb7",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": "keyword, storage, entity.name.type, support.type, support.class",
+      "settings": {
+        "foreground": "#673ab7",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": "support.type.primitive, storage.type.numeric, storage.type.primitive",
+      "settings": {
+        "foreground": "#673ab7",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": "entity.name.function, support.function",
+      "settings": {
+        "foreground": "#000000",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "string, constant.numeric, constant.character",
+      "settings": {
+        "foreground": "#ff6f00",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": "constant.character.escape, constant.other.placeholder",
+      "settings": {
+        "foreground": "#ffab91",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": "punctuation",
+      "settings": {
+        "foreground": "#36464e",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": "comment.block.documentation, comment.line.documentation",
+      "settings": {
+        "foreground": "#9eafb7",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": "comment.nano.todo",
+      "settings": {
+        "foreground": "#4078f2",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": "comment.nano.info",
+      "settings": {
+        "foreground": "#50a14f",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": "comment.nano.warn",
+      "settings": {
+        "foreground": "#c18401",
+        "fontStyle": ""
+      }
+    },
+    {
+      "scope": "comment.nano.error",
+      "settings": {
+        "foreground": "#ca1243",
+        "fontStyle": ""
+      }
+    }
+  ]
+}

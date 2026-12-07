@@ -1,0 +1,26 @@
+{
+  "name": "nano-rust-block-comments",
+  "scopeName": "nano.rust.block-comments",
+  "injectionSelector": "L:source.rust comment.block",
+  "injectTo": [
+    "rust"
+  ],
+  "patterns": [
+    {
+      "match": "[ \\t]*\\bTODO\\b(?:(?!/\\*|\\*/).)*",
+      "name": "comment.nano.todo"
+    },
+    {
+      "match": "[ \\t]*\\bINFO\\b(?:(?!/\\*|\\*/).)*",
+      "name": "comment.nano.info"
+    },
+    {
+      "match": "[ \\t]*\\bWARN\\b(?:(?!/\\*|\\*/).)*",
+      "name": "comment.nano.warn"
+    },
+    {
+      "match": "[ \\t]*\\bERROR\\b(?:(?!/\\*|\\*/).)*",
+      "name": "comment.nano.error"
+    }
+  ]
+}

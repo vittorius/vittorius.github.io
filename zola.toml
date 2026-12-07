@@ -48,7 +48,13 @@ github_alerts = true
 render_emoji = true
 
 [markdown.highlighting]
-theme = "gruvbox-dark-soft"
+style = "class"
+light_theme = "Nano Light"
+dark_theme = "gruvbox-dark-soft"
+extra_themes = ["highlighting/nano-light.json"]
+extra_grammars = ["highlighting/rust-comments.json", "highlighting/rust-block-comments.json", "highlighting/rust-types.json"]
+# The site owns color-scheme; highlighting must not change the page palette.
+add_color_scheme = false
 
 [extra]
 # Put all your custom variables here

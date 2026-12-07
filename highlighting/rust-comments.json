@@ -1,0 +1,38 @@
+{
+  "name": "nano-rust-comments",
+  "scopeName": "nano.rust.comments",
+  "injectionSelector": "L:source.rust -comment -string",
+  "injectTo": [
+    "rust"
+  ],
+  "patterns": [
+    {
+      "begin": "//[/!]?",
+      "end": "$",
+      "name": "comment.line.double-slash.rust",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.rust"
+        }
+      },
+      "patterns": [
+        {
+          "match": "[ \\t]*\\bTODO\\b(?:(?!/\\*|\\*/).)*",
+          "name": "comment.nano.todo"
+        },
+        {
+          "match": "[ \\t]*\\bINFO\\b(?:(?!/\\*|\\*/).)*",
+          "name": "comment.nano.info"
+        },
+        {
+          "match": "[ \\t]*\\bWARN\\b(?:(?!/\\*|\\*/).)*",
+          "name": "comment.nano.warn"
+        },
+        {
+          "match": "[ \\t]*\\bERROR\\b(?:(?!/\\*|\\*/).)*",
+          "name": "comment.nano.error"
+        }
+      ]
+    }
+  ]
+}

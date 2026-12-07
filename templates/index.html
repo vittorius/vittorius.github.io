@@ -58,8 +58,15 @@
         <script defer src="{{ get_url(path="js/mathtex-script-type.min.js") }}"></script>
         {%- endif %}
 
+        <link id="syntax-light" rel="stylesheet" href="{{ get_url(path='giallo-light.css') }}" media="(prefers-color-scheme: light)" />
+        <link id="syntax-dark" rel="stylesheet" href="{{ get_url(path='giallo-dark.css') }}" media="(prefers-color-scheme: dark)" />
+
         {# Set the theme class before first paint to avoid a flash of the wrong theme. #}
         <script>
+            function setSyntaxTheme(dark) {
+                document.getElementById("syntax-light").media = dark ? "not all" : "all";
+                document.getElementById("syntax-dark").media = dark ? "all" : "not all";
+            }
             (function () {
                 var SIX_HOURS = 6 * 60 * 60 * 1000;
                 var stored = localStorage.getItem("theme");
@@ -73,6 +80,7 @@
                     ? stored === "dark"
                     : window.matchMedia("(prefers-color-scheme: dark)").matches;
                 document.documentElement.classList.add(dark ? "dark-mode" : "light-mode");
+                setSyntaxTheme(dark);
             })();
         </script>
 
@@ -178,6 +186,7 @@
               const cls = document.documentElement.classList;
               cls.toggle("dark-mode", mode === "dark");
               cls.toggle("light-mode", mode !== "dark");
+              setSyntaxTheme(mode === "dark");
               localStorage.setItem("theme", mode);
               localStorage.setItem("theme_saved_at", Date.now());
           }
