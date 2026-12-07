@@ -10,7 +10,7 @@ header_order = 1
 
 - {{ icon(name="rust", theme_aware=true) }}[Zed Settings Sync](https://github.com/vittorius/zed-settings-sync/):
   a settings sync extension for Zed editor that monitors changes in user
-  settings files and syncs then into a Github Gist
+  settings files and syncs them into a Github Gist
 - {{ icon(name="rust", theme_aware=true) }}[Lox interpreter](https://github.com/vittorius/lox-interpreter-rs/):
   a Lox interpreter written in Rust while following the
   ["Build your own Interpreter" Challenge](https://app.codecrafters.io/courses/interpreter/overview)
