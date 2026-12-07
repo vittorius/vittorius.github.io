@@ -8,8 +8,6 @@ tags = ["rust"]
 categories = ["Rust"]
 +++
 
-## Intro
-
 One of the first choices you run into in Rust is the (in)famous one between
 `&str` and `String`. Both let you work with text. A `String` owns its contents,
 while a string slice (`&str`) borrows them. Which one belongs in your struct?

@@ -231,6 +231,9 @@ and clips a non-square one, hence the square source and the crop.
 
 ## Content conventions
 
+- **Every article must begin with a prose paragraph after its front matter,**
+  without a Markdown heading such as “Intro”. Follow this rule whenever creating
+  or editing articles so homepage excerpts begin with meaningful text.
 - When editing `content/2026-12-07-data-structures-design-in-rust.md`, preserve
   the author's plural wording “Data Structures” in the title and wherever that
   phrase appears. Use the exact title “Data Structures Design in Rust” when
