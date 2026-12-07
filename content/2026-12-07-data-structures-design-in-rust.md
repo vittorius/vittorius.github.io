@@ -336,5 +336,13 @@ and
 
 ## Summary
 
-TODO
-
+In general, especially for an Rust beginner, it may be hard to approach data
+structure design in Rust in a systematic way that doesn't look like some tribal
+knowledge or black magic. But you can achieve a lot through practical experience
+and non-biased thinking. And, your current mental framework is not a final
+destination. Practice more, especially on problems with non-trivial algorithms
+and deeply nested data structure. Explore the current state of Rust ecosystem in
+regards to this topic, [lib.rs](https://lib.rs) is a great place for this. Watch
+relevant content, stay up-to-date with Rust newsletters and other news channels.
+And you'll be able to reason about this even beyond the official Rust patterns.
+Or may even contribute to them.
