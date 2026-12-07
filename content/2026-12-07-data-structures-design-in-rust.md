@@ -1,7 +1,7 @@
 +++
 title = "Data Structures Design in Rust"
 date = 2026-08-27
-description = "References, owned values, smart pointers: the not-so-easy-choice"
+description = "When should a Rust struct own its data, borrow it, or share it? Building a Lox interpreter helped me work through that choice."
 
 [taxonomies]
 tags = ["rust"]
@@ -10,21 +10,17 @@ categories = ["Rust"]
 
 ## Intro
 
-From the very beginning of their journey with Rust, newcomers often confused
-when they discover there are two large categories of data types: owning and
-referential ones. One (in)famous example could be `&str` vs `String` - there are
-not so many modern languages with 2 different types for strings. When to use
-what? And what kinds of types to include into our own data structures?
+One of the first choices you run into in Rust is the (in)famous one between
+`&str` and `String`. Both let you work with text. A `String` owns its contents,
+while a string slice (`&str`) borrows them. Which one belongs in your struct?
 
 Tutorials for beginners
 [tend to suggest](https://corrode.dev/blog/flattening-rusts-learning-curve/#baby-steps)
-using owned data types (e.g. String) and `.clone()`-ing liberally. Even
-experienced Rust developers recommend to avoid structs with generic lifetime
-parameters if possible. But, always owning and cloning heap-allocated values is
-both inefficient and even not always needed by a particular algorithm that uses
-such a data structure. On the other hand, it becomes not so hard to use
-lifetime-parameterized data structures if we develop the thinking approach and
-the set of patterns to apply.
+using owned types like `String` and calling `.clone()` liberally. Even
+experienced Rust developers recommend avoiding structs with lifetime parameters
+where possible. I can see the appeal, but sometimes that leaves you copying a
+string you only need to read. I wanted a way to tell when a lifetime parameter
+was worth the trouble.
 
 <!-- prettier-ignore -->
 > [!NOTE]
@@ -36,59 +32,46 @@ the set of patterns to apply.
 
 Recently, I've been working on an
 [interpreter](https://github.com/vittorius/lox-interpreter-rs) for the Lox
-programming language following the famous book
-["Crafting Interpreters"](https://craftinginterpreters.com/) by Robert Nystrom
-with the help of the great [CodeCrafters](https://codecrafters.io/) platform.
-This exercise gave me a lot of practical experience designing Rust data
-structures, because you work with data a lot there. It scan tokens from the
-source file, build the parse tree, store the values of variables in some kind of
-environment, and so on. Even more peculiar detail is that the initial code for
-the interpreter is written in Java. This makes you constantly stretch your brain
-to do the conversion between a garbage-collected design (thinking about "what"
-your data contains) and the Rust's one (also, "how" your data is stored and its
-lifecycle).
+programming language, following Robert Nystrom's book
+["Crafting Interpreters"](https://craftinginterpreters.com/) with the help of
+[CodeCrafters](https://codecrafters.io/). An interpreter gives you plenty of
+practice designing data structures. It scans the source for tokens, builds a
+parse tree, and keeps track of variable bindings in an environment. The book's
+first interpreter is written in Java. Translating it into Rust made me think
+about who owns each token and how long it needs to stick around.
 
-During this exercise, I was in search of a the mental model that will help me
-decide whether I should create an owning or a referring data structure. I think
-I've found one and it proved itself working on a couple of projects of mine. I
-hope that it may be useful for you as well.
+During this exercise, I found a mental model for choosing between owning and
+referring data structures. It's helped me on a couple of projects since. I hope
+it helps you, too.
 
 ## It starts with an algorithm
 
-Rust is different from garbage-collected languages not only in terms of memory
-management but also in terms of thinking: it makes a developer always think
-about:
+When I translate a design from a garbage-collected language into Rust, I have a
+few questions about each value.
 
-- where (or by whom) a value is allocated
-- who (or what piece of data) owns it
-- how long it lives
-- and how it is transferred from one owner to another
+- Where is it allocated?
+- What owns it?
+- How long does it need to live?
+- When does ownership change hands?
 
-Obviously enough, the details are dictated by the flow of the data, or put
-another way, by the exact algorithm you're implementing. So the first piece of
-our thinking pattern puzzle: don't start designing from data structures, start
-from the logic itself. How's the data gets created, how is circulates, when it
-is disposed.
+I find these questions easier to answer once I've walked through the algorithm.
+Where does the value come from? Follow it to the last place it's used, and you
+have a much better idea of what belongs in your struct.
 
 ## The lifetime of data
 
-The question of whether an interpreter should support REPL has become a true
-surprise to me from the data design point of view. When I just followed along
-the challenge step by step, test Lox code samples were supplied by the platform
-in the form of `.lox` text files. Fair enough. But hey, what is an interpreted
-language without a true REPL where you can poke around and break things! Well,
-it turned out that I need to redesign my
-[environment](https://craftinginterpreters.com/statements-and-state.html#environments)
-entirely, the data structure that holds all variable bindings that are declared
-during the interpreter session… :sweat:
+I didn't expect adding a read-eval-print loop (REPL) to change how I stored
+variables. The challenge supplied its Lox programs as `.lox` files. Fair enough.
+But hey, what's an interpreted language without a REPL where you can poke around
+and break things? It turned out I had to rethink my
+[environment](https://craftinginterpreters.com/statements-and-state.html#environments),
+the data structure that holds the variable bindings for a session… :sweat:
 
-When your interpreter parses the source file and then executes its statements,
-the source code outlives all other pieces of data that your program allocates,
-including the top-level environments and its child environments. This fact
-allows us to exploit a brilliant idea: we allocate once, when we parse the
-source and split it into tokens, and only refer to the allocated data from all
-later stages of the execution. Having this in mind, we can design our
-environment in the following way:
+When my interpreter runs a file, it keeps the source text in memory until
+execution finishes. Even the top-level environment goes away before the source
+does. That gives us a nice shortcut. The scanner can borrow each variable name
+straight from the source, and the environment can use that same slice as a key.
+We save a string allocation for each name.
 
 ```rust
 pub struct Environment<'a> {
@@ -112,10 +95,9 @@ impl<'a> Environment<'a> {
 }
 ```
 
-See, each binding name is represented as `&'a str` where `'a` is the lifetime of
-the source code read into memory and allocated as a `String`. The same design
-decision applies naturally to all data structures that derive from the parsed
-source, namely, literals and tokens:
+Here, each binding name has type `&'a str`. The lifetime `'a` tells us how long
+we can borrow from the `String` that holds the source. The same idea works for
+token lexemes and string literals.
 
 ```rust
 pub enum Literal<'a> {
@@ -135,24 +117,18 @@ pub struct Token<'a> {
 
 <!-- prettier-ignore -->
 > [!NOTE]
-> By the way, here you can see an example of the "lifetime virus": once you've
-> specified a reference as a struct field, it should have a lifetime annotation.
-> Which eventually propagates up the field/data nesting "stack". In our case
-> it's source code → literals → tokens → values. For programs that
-> naturally imply recursive or deeply nested data structures this effectively
-> turns into a nightmare. You have been warned. An alternative approach for Rust
-> in such a case could be to use spans that cover selected portions of a
-> contiguous data blob with integer indices. The Rust compiler
-> [does that](https://rustc-dev-guide.rust-lang.org/diagnostics.html#span), for
-> example. But that a long story for another time.
+> Here's an example of the "lifetime virus". Once a literal borrows from the
+> source, the token that contains it also needs a lifetime parameter. You can
+> see how the annotations add up in a deeply nested parse tree. One alternative
+> is to store spans that identify a range in the source by its offsets. The
+> Rust compiler [does that](https://rustc-dev-guide.rust-lang.org/diagnostics.html#span),
+> for example. But that's a story for another time.
 
-On the other hand, if you want to provide a persistent environment for a REPL,
-your definitions **outlive** the source code they were interpreted from. Every
-line of text you submit by hitting the Enter key gets disposed (in Rust terms,
-dropped) immediately after the interpreter has processed it. And since I've
-chosen this kind of design, I could not hold references to strings and values
-from the initial source. I had to clone them into the environment that lives
-longer than the disposed source:
+In my REPL, definitions **outlive** the input that introduced them. Say I enter
+`var name = "Lox";` and hit Enter. The interpreter drops that line once it's
+processed it, but I still want to use `name` at the next prompt. I switched to
+owned strings for token lexemes, string literals, and environment keys so the
+interpreter could keep the names and values it needed.
 
 ```rust
 #[derive(Debug, Clone)]
@@ -177,16 +153,12 @@ pub struct Environment {
 }
 ```
 
-A counterexample could be the
+I could still borrow in the
 [resolver](https://github.com/vittorius/lox-interpreter-rs/blob/master/src/interpreter/resolver.rs).
-Resolver is used by the interpreter to reason about the source code structure
-before the interpretation and enforce some whole-program constraints that cannot
-be enforced per expression during the interpretation stage. The resolver does
-its job during the existence of a particular piece of source code (checks
-invariants, enhances the parse tree), and then gets disposed. That is, it
-doesn't have to outlive the source code, contrary to the environment. It means
-that it can be composed of the referential datatypes whose references live as
-long as the resolved piece of the source code until it gets dropped.
+Before execution, it walks the parse tree to work out which declaration a
+variable refers to and check how it's used. The tokens are still around for that
+whole pass, so each scope can borrow the variable names and keep a reference to
+the token for each declaration.
 
 ```rust
 pub struct Resolver<'a> {
@@ -206,46 +178,37 @@ pub struct VarData<'a> {
 
 ## Produced vs consumed
 
-Let's get back to a "single-shot" interpreter concept for a while. You might
-ask: why isn't `Value` a referential type, even when the environment is
-`HashMap<&'a str, Value>`?
+Let's get back to the "single-shot" interpreter for a moment. If the environment
+can borrow its keys, why does it own the `Value` in `HashMap<&'a str, Value>`?
 
-Here, I discovered another empirical pattern: if the algorithm produces data, it
-must be of the owned datatype. If it only consumes data, the referential
-datatype is enough.
+Here's the next question I ask myself. Is the interpreter working with data that
+already has an owner, or is it producing a value that needs one?
 
-What do I mean by "producing"? The interpreter illustrates this very well. Our
-Lox language has string concatenation, using pretty common `+` operator. When
-you concatenate 2 strings, a new one is allocated. If the interpreter value is
-represented like this: `enum Value { Str(&'a str) /* ...skipped... */ }`, we
-ought to have an intermediary data structure that owns the string that has been
-newly created on the heap. Of course, there is no sense in such indirection: the
-`Value`'s `Str` variant must own its `String` directly. The downside in this
-case is that any string, including literals, must be cloned from the source to
-the owned `Value` that will either live in the environment or will go further
-down the interpretation flow.
+What do I mean by "producing"? Think about what happens when Lox evaluates
+`"hel" + "lo"`. The result is `"hello"`, but neither operand contains that whole
+string. If I represented it as
+`enum Value<'a> { Str(&'a str) /* ...skipped... */ }`, something else would have
+to own the concatenated string for as long as the value was in use.
 
-In essence, if your algorithm builds your value from different pieces and
-allocates it on the heap ("produces"), your data structure has to be composed
-from owned datatypes.
+I chose to let the `Str` variant own a `String` directly. That gives the result
+of `+` a natural home. The trade-off in the single-shot interpreter is that even
+a string literal gets copied when I turn it into an owned value.
 
-Now, about the consuming side. If the algorithm needs to read or modify the data
-without producing any new allocations, then it's enough to pass this piece of
-data by reference.
+Now think about a lookup. To find the binding for `name`, the environment only
+needs to read the name for the duration of the call. A borrowed `&str` does the
+job.
 
 <!-- prettier-ignore -->
 > [!NOTE]
-> Of course, the reference you pass to your consuming algorithm can be a reference
-> to the instance of an owned datatype you've already defined to be produced. This
-> highlights the following concept: Rust datatypes often have 2 forms,
-> owned and borrowed. Recall `String` vs `str`, `Vec<T>` vs `[T]`,
-> `PathBuf` vs `Path`, and so on. You can think about creating a borrowed form
-> of your owned datatype if you find using it much on its own.
+> You can borrow from an owned value you already have. Think of familiar
+> pairs like `String` and `str`, `Vec<T>` and `[T]`, or `PathBuf` and `Path`.
+> If callers often need a view into part of your own data structure, it might
+> be worth giving that view a type of its own.
 
 ## Shared reference-friendly wrappers for referential data structures
 
-It gets harder when we have to work with self-referential data structures,
-infamous in Rust. Let's consider the following contrived example:
+It gets trickier when one value needs a reference to another value of the same
+type. Let's say we have a counter that borrows its parent.
 
 ```rust
 struct Counter<'a> {
@@ -263,17 +226,18 @@ fn main() {
 }
 ```
 
-Because `Counter<'a>` sits behind `&mut`, it's invariant, so the compiler can't
-shrink 'a to a short reborrow. The borrow of root must last as long as child's
-type does, i.e. until child's last use. The parent is effectively frozen for the
-child's whole life.
+The last line is what makes the middle one interesting. We use `child` again, so
+its mutable borrow of `root` is still live when we try to write to `root.n`.
+Even a write to that one field conflicts with the borrow of the whole counter.
 
-For contrast, change `&'a mut Counter<'a>` to `&'a Counter<'a>` and the lifetime
-shrinks fine. Covariance is what makes shared references flexible, and its
-absence is what makes this pattern unusable with `&mut`.
+There's another wrinkle in `&'a mut Counter<'a>`. The same lifetime appears
+twice, and `&mut T` is invariant in `T`. That means Rust can't shorten the
+lifetime inside `Counter<'a>` when reborrowing it mutably. A shared reference
+would let us read the parent directly, but writing to `root.n` would still have
+to wait until the borrow ends.
 
-If you're an experienced Rustacean, you already know the answer: the `Counter`
-struct should be rewritten as follows:
+What if several parts of the interpreter need to keep a handle to the same
+parent and update it at different times? Here's one way to represent that.
 
 ```rust
 struct Counter {
@@ -284,16 +248,17 @@ struct Counter {
 
 <!-- prettier-ignore -->
 > [!NOTE]
-> We're discussing plain Rust here and don't take into account modern crates like
-> [safe_cell](https://crates.io/crates/self_cell) that were designed specifically
-> to overcome this limitation but use some unsafe dark magic under the hood.
+> A child pointing to its parent is different from a struct that borrows from
+> one of its own fields. For that second case, crates like
+> [self_cell](https://crates.io/crates/self_cell) wrap the necessary unsafe
+> code in a safe API.
 
-Our
-[environment](https://github.com/vittorius/lox-interpreter-rs/blob/master/src/interpreter/environment.rs)
-in its final implementation also falls for this because it needs to hold a
-reference to the parent one. Also, you can notice another convenient approach
-here: have a `Rc<RefCell<...>>`-wrapped internal data structure and holds the
-data (`EnvData`):
+I used `Rc<RefCell<…>>` for the interpreter's
+[environment](https://github.com/vittorius/lox-interpreter-rs/blob/master/src/interpreter/environment.rs).
+A child environment needs to keep its parent around and may need to update a
+binding there. `Rc` lets several handles own the same environment, and `RefCell`
+checks the borrows at runtime. I tucked both inside `Env`, a small wrapper
+around the actual data, `EnvData`.
 
 ```rust
 pub struct Env {
@@ -301,10 +266,9 @@ pub struct Env {
 }
 ```
 
-This way, you can provide a clean public API for the wrapping struct and hide
-all `borrow()` and `borrow_mut()` calls underneath. The only non-conventional
-thing here is that even mutating methods of `Environment` accept shared `&self`.
-The lengths you'll go to just keep the borrow checker happy…
+The wrapper keeps the `borrow()` and `borrow_mut()` calls inside the methods
+that need them. Notice that even `assign`, which changes a binding, takes
+`&self`. The lengths you'll go to just to keep the borrow checker happy…
 
 <!-- markdownlint-disable MD013 -->
 
@@ -326,13 +290,14 @@ impl Env {
 
 <!-- markdownlint-enable MD013 -->
 
-Having a shared reference for a mutatable piece of data may also help when you
-need to send your data through a deeply nested call stack, potentially, will
-multiple mutable borrows within a single function. This is the exact case for
-our `Visitor`s in the interpreter for
-[expressions](https://github.com/vittorius/lox-interpreter-rs/blob/master/src/interpreter/expr_visitor.rs),
+This also comes in handy when I pass an environment down a deeply nested call
+stack, as I do in the `Visitor` implementations for
+[expressions](https://github.com/vittorius/lox-interpreter-rs/blob/master/src/interpreter/expr_visitor.rs)
 and
 [statements](https://github.com/vittorius/lox-interpreter-rs/blob/master/src/interpreter/stmt_visitor.rs).
+A visitor can look up a binding and later assign to it through the same handle.
+Each call finishes its borrow before the next one starts. Overlapping a mutable
+borrow with another borrow of the same cell would still panic.
 
 ## Summary
 

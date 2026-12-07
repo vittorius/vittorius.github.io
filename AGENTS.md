@@ -220,6 +220,10 @@ and clips a non-square one, hence the square source and the crop.
 
 ## Content conventions
 
+- When editing `content/2026-12-07-data-structures-design-in-rust.md`, preserve
+  the author's plural wording “Data Structures” in the title and wherever that
+  phrase appears. Use the exact title “Data Structures Design in Rust” when
+  referring to this article elsewhere.
 - **Posts go in the root of `content/`.** Pickles requires this — its
   `index.html` paginates `paginator.pages` from the root section.
   `content/_index.md` holds `paginate_by` / `sort_by = "date"` /

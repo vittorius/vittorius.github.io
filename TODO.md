@@ -27,4 +27,4 @@
 - [ ] Style Markdown notes better within the theme palette
 - [ ] Style inline code snippets better and more emphasized, especially in the
       dark theme
-- [ ] AI-review the article for consistency of words and overall clarity
+- [x] AI-review the article for consistency of words and overall clarity
