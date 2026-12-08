@@ -3,7 +3,7 @@
   src: url("/fonts/source-sans-pro/Light.otf") format("opentype");
   font-style: normal;
   font-weight: 300;
-  font-display: swap;
+  font-display: block;
 }
 
 @each $name, $weight, $style in (Regular, 400, normal), (Bold, 700, normal), (Italic, 400, italic), (BoldItalic, 700, italic) {
@@ -12,6 +12,10 @@
     src: url("/fonts/atkinson/#{$name}.ttf") format("truetype");
     font-style: $style;
     font-weight: $weight;
-    font-display: swap;
+    @if $name == Regular {
+      font-display: block;
+    } @else {
+      font-display: swap;
+    }
   }
 }

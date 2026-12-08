@@ -32,6 +32,8 @@
         {%- endblock js %}
 
         {% block css -%}
+        <link rel="preload" href="{{ get_url(path="fonts/atkinson/Regular.ttf") }}" as="font" type="font/ttf" crossorigin />
+        <link rel="preload" href="{{ get_url(path="fonts/source-sans-pro/Light.otf") }}" as="font" type="font/otf" crossorigin />
         <link rel="stylesheet" href="{{ get_url(path="style.css") }}" />
         <link href="{{ get_url(path="fontawesome/fontawesome.css") }}" rel="stylesheet">
         <link href="{{ get_url(path="fontawesome/brands.css") }}" rel="stylesheet">
