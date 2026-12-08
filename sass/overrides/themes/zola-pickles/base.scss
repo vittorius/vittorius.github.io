@@ -9,6 +9,10 @@ html, body {
   margin: 0;
 }
 
+h1, h2, h3, h4, h5, h6, .c-title {
+  font-weight: 700;
+}
+
 @import "_main.scss";
 @import "object/component/_article.scss";
 @import "object/component/_header_menu.scss";
