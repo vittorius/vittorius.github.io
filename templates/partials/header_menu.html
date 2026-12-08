@@ -6,4 +6,9 @@
     <span aria-hidden="true">|</span>
     <a href="{{ page.permalink }}">{{ page.title }}</a>
     {% endfor %}
+    <span class="dark-mode-buttons">
+        <span aria-hidden="true">|</span>
+        <button type="button" class="dark-mode-button" id="dark-mode-on" aria-label="Theme: switch to dark mode">Theme <img src="{{ get_url(path='dark_mode.svg') }}" width="24" height="24" alt=""></button>
+        <button type="button" class="dark-mode-button" id="dark-mode-off" aria-label="Theme: switch to light mode">Theme <img src="{{ get_url(path='light_mode.svg') }}" width="24" height="24" alt=""></button>
+    </span>
 </nav>

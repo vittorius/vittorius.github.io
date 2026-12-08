@@ -32,11 +32,7 @@
         {%- endblock js %}
 
         {% block css -%}
-        <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
         <link rel="stylesheet" href="{{ get_url(path="style.css") }}" />
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
         <link href="{{ get_url(path="fontawesome/fontawesome.css") }}" rel="stylesheet">
         <link href="{{ get_url(path="fontawesome/brands.css") }}" rel="stylesheet">
         <link href="{{ get_url(path="fontawesome/solid.css") }}" rel="stylesheet">
@@ -175,12 +171,7 @@
       </script>
       {%- endif %}
 
-      {# Light/Dark mode toggle buttons. The class is already set in <head>; #}
-      {# this only wires up the clicks. #}
-      <div class="dark-mode-buttons">
-          <button class="dark-mode-button" id="dark-mode-on"><img src="{{ get_url(path='dark_mode.svg') }}" width="24" height="24" alt="Dark mode" title="Dark mode"></button>
-          <button class="dark-mode-button" id="dark-mode-off"><img src="{{ get_url(path='light_mode.svg') }}" width="24" height="24" alt="Light mode" title="Light mode"></button>
-      </div>
+      {# The theme class is already set in <head>; this wires up the header buttons. #}
       <script>
           function setTheme(mode) {
               const cls = document.documentElement.classList;

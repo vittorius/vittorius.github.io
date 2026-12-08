@@ -203,7 +203,25 @@ def screenshot(endpoint, url, filename):
             article = page.locator("article.p-article")
             if article.get_attribute("data-source-path") != filename:
                 raise Error("The rendered page does not match the input article.")
-            page.wait_for_function("document.fonts.status === 'loaded'", timeout=15000)
+            try:
+                page.evaluate("""async () => {
+                    const required = [
+                        '300 34px "Source Sans Pro"',
+                        '400 18px "Atkinson Hyperlegible"',
+                        '700 18px "Atkinson Hyperlegible"',
+                        'italic 400 18px "Atkinson Hyperlegible"',
+                        'italic 700 18px "Atkinson Hyperlegible"',
+                    ];
+                    for (const font of required) {
+                        const faces = await document.fonts.load(font);
+                        if (!faces.length || faces.some(face => face.status !== 'loaded')) {
+                            throw new Error(`Required font unavailable: ${font}`);
+                        }
+                    }
+                    await document.fonts.ready;
+                }""")
+            except Exception as error:
+                raise Error(f"Could not load required site fonts: {error}") from error
             title = article.locator("header h1").first
             box = title.bounding_box()
             if box is None:

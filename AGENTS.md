@@ -69,7 +69,9 @@ Consequences for anyone touching colors:
 **The toggle itself** lives in `templates/index.html`: an inline script in
 `<head>` (deliberately _outside_ the `extra_head` block, so no child template
 can drop it) sets `light-mode`/`dark-mode` on `<html>` before first paint to
-avoid a flash; buttons plus click handlers sit at the end of `<body>`. The
+avoid a flash. `templates/partials/header_menu.html` renders the switcher as
+the last menu item, separated by a vertical bar, with a "Theme" label and the
+sun/moon icon. Click handlers sit at the end of `<body>`. The
 choice persists in `localStorage["theme"]` (Hook used `sessionStorage`), falling
 back to `prefers-color-scheme`. Icons are `static/{dark,light}_mode.svg`, copied
 from Hook — their hardcoded fills are correct by construction, since the black

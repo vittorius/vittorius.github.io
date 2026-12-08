@@ -1,5 +1,6 @@
 .c-header-menu {
   display: flex;
   justify-content: center;
-  gap: 1em;
+  align-items: center;
+  gap: clamp(0.4em, 2vw, 1em);
 }

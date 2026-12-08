@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("/fonts/source-sans-pro/Light.otf") format("opentype");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@each $name, $weight, $style in (Regular, 400, normal), (Bold, 700, normal), (Italic, 400, italic), (BoldItalic, 700, italic) {
+  @font-face {
+    font-family: "Atkinson Hyperlegible";
+    src: url("/fonts/atkinson/#{$name}.ttf") format("truetype");
+    font-style: $style;
+    font-weight: $weight;
+    font-display: swap;
+  }
+}
