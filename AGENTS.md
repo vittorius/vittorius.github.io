@@ -182,7 +182,7 @@ Page type is detected from whichever context variable Zola defined:
 
 | Defined | Page type |
 | --- | --- |
-| `page` | post, or standalone page when `page.components[0] == "pages"` |
+| `page` | post, or standalone page when `page.relative_path` starts with `pages/` |
 | `term` | a tag/category term page |
 | `taxonomy` (no `term`) | a taxonomy list page |
 | `section` with a title | a section index |

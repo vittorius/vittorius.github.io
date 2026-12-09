@@ -15,7 +15,7 @@
       thin pages that currently say little
 - [x] Replace the "← Home" backlink on standalone pages with the unified "Posts
       | Projects | About" header menu shown on every page
-- [ ] Switch to short URLs for "about" and "projects" pages (without the
+- [x] Switch to short URLs for "about", "projects", and "portfolio" pages (without the
       `/pages/` intermediary)
 - [ ] Verify the site in Google Search Console and Bing Webmaster Tools, and
       submit `https://vittorius.github.io/sitemap.xml`

@@ -1,5 +1,7 @@
 +++
 title = "Projects"
+path = "projects"
+aliases = ["pages/projects/"]
 description = "Things Viktor Zahorodnii has built — side projects, experiments and open source work."
 # No `date` — see the note in about.md.
 

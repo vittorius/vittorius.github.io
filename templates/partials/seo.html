@@ -70,7 +70,7 @@
         parses arithmetic on the right-hand side of a set, not boolean logic. -#}
     {%- set_global seo_is_post = true -%}
     {%- set_global seo_type = "article" -%}
-    {%- if page.components and page.components[0] == "pages" -%}
+    {%- if page.relative_path is starting_with("pages/") -%}
         {%- set_global seo_is_post = false -%}
         {%- set_global seo_type = "website" -%}
     {%- endif -%}

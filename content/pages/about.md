@@ -1,5 +1,7 @@
 +++
 title = "About"
+path = "about"
+aliases = ["pages/about/"]
 description = "About Viktor Zahorodnii and this blog — software engineering, the craft, and everything else."
 # Deliberately no `date`: a standalone page is not published on a day the way a
 # post is, and Zola's site-wide feed only carries pages that have one. Without
