@@ -61,9 +61,11 @@ description = "Viktor Zahorodnii’s engineering portfolio, with architectures, 
 <section class="slide demo">
 <header class="slide-header"><h2>Settings Sync</h2><p>Demo video</p></header>
 <figure class="video">
+<div class="video-frame">
 <a class="play" href="https://www.youtube.com/watch?v=oFc3hda-fiQ" data-video="oFc3hda-fiQ" aria-label="Play the Settings Sync demo">
-<img src="/pages/portfolio/settings-sync-demo.jpg" alt="" width="320" height="180" loading="lazy">
+<img src="/pages/portfolio/settings-sync-demo.png" alt="" width="1496" height="929" loading="lazy">
 </a>
+</div>
 <figcaption><a href="https://www.youtube.com/watch?v=oFc3hda-fiQ">Watch on YouTube</a></figcaption>
 </figure>
 </section>
@@ -118,9 +120,11 @@ description = "Viktor Zahorodnii’s engineering portfolio, with architectures, 
 <section class="slide demo">
 <header class="slide-header"><h2>Lox Interpreter</h2><p>Demo video</p></header>
 <figure class="video">
+<div class="video-frame">
 <a class="play" href="https://www.youtube.com/watch?v=OP9GbfoIkjU" data-video="OP9GbfoIkjU" aria-label="Play the Lox Interpreter demo">
-<img src="/pages/portfolio/lox-demo.jpg" alt="" width="320" height="180" loading="lazy">
+<img src="/pages/portfolio/lox-demo.png" alt="" width="1568" height="766" loading="lazy">
 </a>
+</div>
 <figcaption><a href="https://www.youtube.com/watch?v=OP9GbfoIkjU">Watch on YouTube</a></figcaption>
 </figure>
 </section>

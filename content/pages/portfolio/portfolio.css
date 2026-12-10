@@ -119,7 +119,18 @@ h3, .slide-header > p { font-size: 1.333em; line-height: 1.22; }
 .mailtrap .split { grid-template-columns: 26% 72%; gap: 2%; margin-top: 0.85em; }
 .mailtrap .split > div { margin-top: 4.6em; font-size: 1.165em; }
 .video { width: 81%; margin: 2.15em auto 0; }
-.play, iframe { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; background: black; border: 0; }
+.video-frame { 
+  position: relative; 
+  aspect-ratio: 16 / 9; 
+  /*background: black; */
+}
+.video-frame > .play, .video-frame > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 .play img { width: 100%; height: 100%; object-fit: contain; }
 .play::after {
   content: "▶";
