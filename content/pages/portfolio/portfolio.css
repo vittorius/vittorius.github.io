@@ -1,0 +1,192 @@
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("hankengrotesk.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Raleway;
+  src: url("raleway.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #110e24;
+  --accent: #00cada;
+  --panel: #221f33;
+  --display: Raleway, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: white; font-family: "Hanken Grotesk", sans-serif; }
+main { max-width: 90rem; margin-inline: auto; container-type: inline-size; }
+figure, h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: 0.12em; }
+a:hover { color: var(--accent); }
+a:focus-visible, iframe:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+p + p, p + ul { margin-block-start: 1em; }
+ul { padding-inline-start: 2.8em; }
+li::marker, code { color: var(--accent); }
+code { font-family: "Courier New", monospace; }
+
+.slide {
+  --art: url("case-circuit.svg");
+  min-height: 56.25cqw;
+  padding: 6.15% 8.7% 3%;
+  background: var(--art) center / 100% 100% no-repeat;
+  font-size: 1.66667cqw;
+  line-height: 1.19;
+}
+
+h1, h2, h3, .slide-header > p, .project-index li, dt {
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+h1, h2 { position: relative; font-size: 2.167em; line-height: 1.2; }
+h1::before, h2::before, dt::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 0.28em);
+  top: 0.17em;
+  border-block: 0.35em solid transparent;
+  border-left: 0.6em solid var(--accent);
+}
+h3, .slide-header > p { font-size: 1.333em; line-height: 1.22; }
+.slide-header { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.slide-header > p { max-width: 40%; text-align: right; }
+.slide-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  font: 400 0.75em "Hanken Grotesk", sans-serif;
+  text-transform: none;
+  color: var(--accent);
+}
+.slide-header .icon { width: 1.8em; }
+
+.cover {
+  --art: url("cover-circuit.svg");
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  align-items: start;
+  gap: 3.7%;
+  padding: 8.6% 11.7% 6% 14.7%;
+}
+.intro h1 { margin: 0 0 0.23em 1.6em; max-width: 8em; }
+.intro .contact-label { font-size: 1.17em; font-weight: 700; margin-top: 1.3em; text-align: center; }
+.socials { display: flex; align-items: center; justify-content: center; gap: 1.35em; margin-top: 1.15em; }
+.socials a { display: grid; place-items: center; min-height: 44px; min-width: 44px; }
+.socials .icon { width: 2.1em; }
+.portrait { margin-top: 0.25em; }
+.portrait::after { content: ""; display: block; height: 1.16em; margin: 1.7em -1% 0; background: var(--accent); }
+
+.project-index {
+  --art: url("index-circuit.svg");
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  padding: 0 21% 0 11.5%;
+}
+.project-index h2 { font-size: 2.8em; }
+.project-index ol { list-style: none; padding: 0; margin-top: 3.25em; }
+.project-index li + li { margin-top: 0.5em; }
+.project-index li { font-size: 1.333em; }
+.project-index a { display: flex; align-items: center; gap: 0.7em; text-decoration: none; }
+.project-index span { background: var(--panel); color: var(--accent); padding: 0.67em 0; text-align: center; min-width: 3.65em; }
+
+.cards { display: grid; gap: 4%; margin: 8.1cqw auto 0; width: 90%; }
+.cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9%; width: 84%; }
+.cards.two p + p { margin-top: 0; }
+.cards.platform-story { width: 96%; padding-inline-start: 3.5%; grid-template-columns: 0.9fr 1.05fr; }
+.card > .icon { height: 2.7em; width: 2.9em; object-fit: contain; object-position: left bottom; }
+.card h3 { margin: 0.62em 0 0.9em; }
+.zoom { display: block; cursor: zoom-in; }
+.zoom img { width: 100%; }
+.architecture > .zoom { width: 95%; margin: 0.15em auto 0; }
+.flow > .zoom { width: 86.5%; margin: 1.4em auto 0; }
+.platform > .zoom { width: 93.5%; margin: 0.8em auto 0; }
+.split { display: grid; align-items: start; }
+.preview .split { grid-template-columns: 60.4% 31%; gap: 8.6%; margin: 1.85em 0 0 4%; }
+.mailtrap .split { grid-template-columns: 26% 72%; gap: 2%; margin-top: 0.85em; }
+.mailtrap .split > div { margin-top: 4.6em; font-size: 1.165em; }
+.video { width: 81%; margin: 2.15em auto 0; }
+.play, iframe { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; background: black; border: 0; }
+.play img { width: 100%; height: 100%; object-fit: contain; }
+.play::after {
+  content: "▶";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 0.35em;
+  padding: 0.25em 0.65em;
+  background: #110e24dc;
+  color: white;
+  font-size: 1.8em;
+}
+.play:hover::after { color: var(--accent); }
+figcaption { margin-top: 0.4em; font-size: 0.9em; text-align: right; }
+.product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5em 17%; margin-top: 3em; }
+.product-grid .card { position: relative; padding-left: 2.9em; }
+.product-grid .icon { position: absolute; left: -0.65em; top: 0; }
+.product-grid h3 { margin: 0 0 0.6em; }
+.product-grid .card:last-child { grid-column: 1 / -1; width: 43%; justify-self: center; }
+.result-grid { display: grid; grid-template-columns: 34% 50%; gap: 16%; align-items: start; width: 90%; margin: 3.5em auto 0; }
+.result-grid > div { margin-top: 2.1em; }
+.result-grid h3 { margin-bottom: 0.8em; }
+.result-grid dl { text-align: center; }
+.result-grid dl > div + div { margin-top: 5.35em; }
+dt { position: relative; font-size: 3.42em; line-height: 1.5; background: var(--panel); text-transform: none; }
+dt::before { top: 50%; right: 100%; transform: translateY(-50%); }
+dd { margin: 0.45em -0.8em 0; font-size: 1.16em; }
+.closing { --art: url("closing-circuit.svg"); padding: 20% 8% 8%; }
+.closing h2 { margin: 0 0 0.4em 0.5em; font-size: 3.95em; }
+.closing h2::before { font-size: 0.78em; top: 0.4em; }
+.closing .socials { justify-content: start; }
+
+@media (max-width: 55rem) {
+  .slide {
+    min-height: auto;
+    padding: 3.3rem max(1.35rem, 6vw);
+    background-position: top center;
+    background-size: 100% auto;
+    font-size: clamp(1rem, 2.25vw, 1.2rem);
+    line-height: 1.48;
+  }
+  .slide + .slide { border-top: 1px solid #39344e; }
+  h1, h2 { font-size: clamp(1.65rem, 5vw, 2.5rem); }
+  h1::before, h2::before { position: static; display: inline-block; margin-right: 0.35em; }
+  .slide-header { display: grid; gap: 0.45em; }
+  .slide-header > p { max-width: 100%; text-align: left; font-size: 1.1em; }
+  .slide-header a { font-size: 1em; }
+  .cover, .project-index, .cards.three, .cards.two, .product-grid, .result-grid,
+  .preview .split, .mailtrap .split { grid-template-columns: 1fr; }
+  .cards.platform-story { width: 100%; padding: 0; grid-template-columns: 1fr; }
+  .cover, .project-index { gap: 1.65em; }
+  .intro h1, .closing h2 { margin: 0 0 0.6em; max-width: none; }
+  .portrait { width: min(100%, 20em); margin: 0 auto; }
+  .portrait::after { height: 0.65em; margin: 0.7em 0 0; }
+  .project-index h2, .closing h2 { font-size: clamp(2rem, 6vw, 3rem); }
+  .project-index ol { margin: 0; }
+  .project-index li { font-size: 1.1em; }
+  .project-index span { min-width: 3.2em; }
+  .cards, .cards.two, .product-grid, .result-grid, .preview .split, .mailtrap .split {
+    width: 100%; margin: 1.8em 0 0; gap: 1.8em;
+  }
+  .card h3 { margin: 0.4em 0; }
+  .product-grid .card:last-child { grid-column: auto; width: 100%; }
+  .product-grid .icon { left: 0; width: 2.3em; }
+  .mailtrap .split > div, .result-grid > div { margin: 0; }
+  .result-grid dl { padding-inline-start: 1.8em; }
+  .result-grid dl > div + div { margin-top: 1.5em; }
+  dt { font-size: 2.5em; }
+  dd { margin-inline: 0; }
+  .architecture > .zoom, .flow > .zoom, .platform > .zoom, .video { width: 100%; margin: 1.5em 0 0; }
+  figcaption a { display: inline-block; padding-block: 0.6em; }
+  .socials { gap: 0.65em; }
+}

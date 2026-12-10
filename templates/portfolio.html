@@ -1,0 +1,14 @@
+{% import "partials/json_macros.html" as json %}
+<!doctype html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "partials/seo.html" %}
+    <link rel="stylesheet" href="{{ get_url(path='pages/portfolio/portfolio.css') | safe }}">
+    <script defer src="{{ get_url(path='pages/portfolio/video.js') | safe }}"></script>
+  </head>
+  <body>
+    <main>{{ page.content | safe }}</main>
+  </body>
+</html>
