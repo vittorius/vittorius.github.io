@@ -212,7 +212,11 @@ dd { margin: 0.45em -0.8em 0; font-size: 1.16em; }
   .card h3 { margin: 0.4em 0; }
   .product-grid .card:last-child { grid-column: auto; width: 100%; }
   .mailtrap .split > div, .result-grid > div { margin: 0; }
-  .result-grid dl { padding-inline-start: 1.8em; }
+  .result-grid dl {
+    width: min(100%, 30rem);
+    justify-self: center;
+    padding-inline-start: 1.8em;
+  }
   .result-grid dl > div + div { margin-top: 1.5em; }
   dt { font-size: 2.5em; }
   dd { margin-inline: 0; }
