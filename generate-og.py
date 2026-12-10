@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["playwright==1.58.0", "tomlkit==0.14.0"]
 # ///
-"""Generate a social sharing screenshot from a locally rendered article."""
+"""Generate a social sharing screenshot from a locally rendered Zola page."""
 
 import argparse
 import hashlib
@@ -29,6 +29,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
 BASE = "http://127.0.0.1:1111"
+DEFAULT_PAGE = "pages/about.md"
+DEFAULT_IMAGE = ROOT / "static" / "og-default.png"
 VERSION = "1.58.0"
 DOCKERFILE = f"""FROM mcr.microsoft.com/playwright:v{VERSION}-noble
 RUN npm install --prefix /opt/og --no-audit --no-fund playwright@{VERSION}
@@ -156,16 +158,16 @@ def ensure_site(stack, draft):
         raise Error("Port 1111 is occupied by a different site; stop it and retry.")
 
 
-def find_article(filename):
+def find_page(source_path):
     # Let Zola resolve slug/path/slugification rather than reimplementing its rules.
     sitemap = ET.fromstring(fetch(BASE + "/sitemap.xml"))
     for element in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc"):
         parts = urlsplit(element.text)
         url = BASE + parts.path + ("?" + parts.query if parts.query else "")
-        if PageInfo(fetch(url)).source == filename:
+        if PageInfo(fetch(url)).source == source_path:
             return url
     raise Error(
-        f"Cannot find {filename} in the running site's sitemap. Ensure this project's "
+        f"Cannot find {source_path} in the running site's sitemap. Ensure this project's "
         "current templates are running and the article is rendered and included in the sitemap. "
         "For a draft, restart the existing server with --drafts."
     )
@@ -190,7 +192,7 @@ def browser_server(stack):
     raise Error("Timed out starting Playwright:\n" + logs.stdout + logs.stderr)
 
 
-def screenshot(endpoint, url, filename):
+def screenshot(endpoint, url, source_path):
     with sync_playwright() as playwright:
         browser = playwright.chromium.connect(endpoint, expose_network="<loopback>", timeout=30000)
         try:
@@ -199,10 +201,10 @@ def screenshot(endpoint, url, filename):
             page = context.new_page()
             response = page.goto(url, wait_until="load", timeout=45000)
             if response is None or response.status != 200:
-                raise Error(f"Article did not return HTTP 200: {url}")
+                raise Error(f"Page did not return HTTP 200: {url}")
             article = page.locator("article.p-article")
-            if article.get_attribute("data-source-path") != filename:
-                raise Error("The rendered page does not match the input article.")
+            if article.get_attribute("data-source-path") != source_path:
+                raise Error(f"The rendered page does not match {source_path}.")
             try:
                 page.evaluate("""async () => {
                     const required = [
@@ -225,7 +227,7 @@ def screenshot(endpoint, url, filename):
             title = article.locator("header h1").first
             box = title.bounding_box()
             if box is None:
-                raise Error("Article title is not visible.")
+                raise Error("Page title is not visible.")
             y = max(0, box["y"] - 24)
             # Allow a full-height crop even for very short articles. No page colors change.
             page.evaluate("height => document.body.style.minHeight = `${height}px`", y + 630)
@@ -286,8 +288,9 @@ def save(article, original, text, match, metadata, png):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""Example:
+        epilog="""Examples:
   ./generate-og.py 2026-12-07-data-structures-design-in-rust.md
+  ./generate-og.py --default
 
 Requires uv, Zola, and a running Docker daemon. uv installs the pinned Python
 dependencies automatically. The first run builds/downloads a cached Docker image
@@ -296,10 +299,14 @@ recreates it. No host browser installation or permanent service is needed.
 
 Reuses this site's server on port 1111, or temporarily starts Zola. Saves a light
 1200x630 article crop under static/og/ and configures [extra] in the article.
-Regenerate after changing the article opening or site styling. Generated images
+With --default, saves the About page crop to static/og-default.png.
+Regenerate after changing the source page opening or site styling. Generated images
 are intended to be committed; this script does not deploy or change branches.
 """)
-    parser.add_argument("article", help="Markdown filename inside content/, optionally prefixed with content/")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("article", nargs="?",
+                        help="Markdown filename inside content/, optionally prefixed with content/")
+    source.add_argument("--default", action="store_true", help="Regenerate the site-wide preview from About")
     args = parser.parse_args()
     from contextlib import ExitStack
 
@@ -308,14 +315,24 @@ are intended to be committed; this script does not deploy or change branches.
 
     signal.signal(signal.SIGTERM, interrupt)
     try:
-        article, original, text, match, metadata = article_input(args.article)
+        if args.default:
+            source_path = DEFAULT_PAGE
+            draft = False
+        else:
+            article, original, text, match, metadata = article_input(args.article)
+            source_path = article.name
+            draft = metadata.get("draft", False)
         ensure_image()
         with ExitStack() as stack:
-            ensure_site(stack, metadata.get("draft", False))
-            url = find_article(article.name)
+            ensure_site(stack, draft)
+            url = find_page(source_path)
             print(f"Capturing {url} in light mode...", flush=True)
-            png = screenshot(browser_server(stack), url, article.name)
-            save(article, original, text, match, metadata, png)
+            png = screenshot(browser_server(stack), url, source_path)
+            if args.default:
+                atomic_write(DEFAULT_IMAGE, png)
+                print(f"Saved {DEFAULT_IMAGE.relative_to(ROOT)} (1200×630)")
+            else:
+                save(article, original, text, match, metadata, png)
     except KeyboardInterrupt:
         print("\nInterrupted; local services started by this script were stopped.", file=sys.stderr)
         return 130

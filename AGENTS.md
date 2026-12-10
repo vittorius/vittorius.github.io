@@ -210,9 +210,8 @@ canonical, since it stands for every unmatched path.
   attributes carry `| safe`; **text values must not**, so a quote in a post
   title stays escaped.
 
-**Icons and the share card.** `static/favicon.svg` and `static/og-default.svg`
-are the editable sources; the rasterised `favicon.ico`, `apple-touch-icon.png`
-and `og-default.png` are what ship. ImageMagick here is built **without librsvg
+**Icons.** `static/favicon.svg` is the editable source for `favicon.ico` and
+`apple-touch-icon.png`. ImageMagick here is built **without librsvg
 and without Freetype** — it silently drops SVG strokes and cannot draw text at
 all — so rasterising goes through macOS Quick Look, which needs the sandbox
 disabled:
@@ -222,14 +221,13 @@ cd static
 qlmanage -t -s 512 -o . favicon.svg
 magick favicon.svg.png -resize 180x180 -strip apple-touch-icon.png
 magick favicon.svg.png -define icon:auto-resize=48,32,16 favicon.ico
-qlmanage -t -s 1200 -o . og-default.svg
-magick og-default.svg.png -crop 1200x630+0+285 +repage -strip og-default.png
-rm -f favicon.svg.png og-default.svg.png
+rm -f favicon.svg.png
 ```
 
-`og-default.svg` is authored on a **1200×1200** canvas with the card in a
-translated group at y=285. Quick Look renders a square document 1:1 but scales
-and clips a non-square one, hence the square source and the crop.
+**Default share card.** Run `./generate-og.py --default` from the repo root
+after changing the About page opening or site styling. With uv, Zola, and a
+running Docker daemon, the script captures the rendered `/about/` page in
+light mode and saves the 1200×630 image to `static/og-default.png`.
 
 ## Content conventions
 

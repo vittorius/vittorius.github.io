@@ -70,7 +70,7 @@ links = [
 
 # Default social share card; articles may override it in [extra]. Must be 1200x630.
 og_image = "og-default.png"
-og_image_alt = "A journey of thousand miles — a blog about software engineering and everything else"
+og_image_alt = "About Viktor Zahorodnii, a software engineer from Ukraine"
 
 # og:locale. Zola's `default_language` is a bare language code ("en"); Open Graph
 # wants a language_TERRITORY pair.
