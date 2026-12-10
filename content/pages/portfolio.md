@@ -6,8 +6,9 @@ description = "Viktor Zahorodnii’s engineering portfolio, with architectures, 
 +++
 
 <section class="slide cover">
-<div class="intro">
 <h1>Viktor Zahorodnii</h1>
+<figure class="portrait"><img src="/pages/portfolio/viktor.jpg" width="1365" height="1365" alt="Viktor Zahorodnii"></figure>
+<div class="intro">
 <p>I’m a senior software engineer with 19 years of experience, now specializing in Rust for developer tools, AI infrastructure, and performance-critical systems.</p>
 <p>Throughout my career, I’ve worked with plenty of technologies and in many roles: a developer, a project researcher and starter, a tech lead.</p>
 <p>I’m comfortable with owning the entire lifecycle from requirements to production support.</p>
@@ -19,7 +20,6 @@ description = "Viktor Zahorodnii’s engineering portfolio, with architectures, 
 <a href="https://github.com/vittorius/" aria-label="GitHub"><img class="icon" src="/pages/portfolio/github.svg" alt=""></a>
 </div>
 </div>
-<figure class="portrait"><img src="/pages/portfolio/viktor.jpg" width="1365" height="1365" alt="Viktor Zahorodnii"></figure>
 </section>
 
 <section class="slide project-index">
@@ -144,8 +144,7 @@ description = "Viktor Zahorodnii’s engineering portfolio, with architectures, 
 <header class="slide-header"><h2>Mailtrap</h2><p><a href="https://mailtrap.io"><img class="icon" src="/pages/portfolio/link.svg" alt="">mailtrap.io</a></p></header>
 <div class="product-grid">
 <div class="card">
-<img class="icon" src="/pages/portfolio/sending.svg" alt="">
-<h3>Email sending</h3>
+<h3><img class="icon" src="/pages/portfolio/sending.svg" alt="">Email sending</h3>
 <ul>
 <li>RESTful Email API and SMTP for reliable email sending</li>
 <li>Infrastructure with high deliverability rates by design</li>
@@ -153,8 +152,7 @@ description = "Viktor Zahorodnii’s engineering portfolio, with architectures, 
 </ul>
 </div>
 <div class="card">
-<img class="icon" src="/pages/portfolio/sandbox.svg" alt="">
-<h3>Email sandbox</h3>
+<h3><img class="icon" src="/pages/portfolio/sandbox.svg" alt="">Email sandbox</h3>
 <ul>
 <li>Capture SMTP traffic from staging and dev environments</li>
 <li>Automate test flows and scenarios with flexible API</li>
@@ -162,8 +160,7 @@ description = "Viktor Zahorodnii’s engineering portfolio, with architectures, 
 </ul>
 </div>
 <div class="card">
-<img class="icon" src="/pages/portfolio/marketing.svg" alt="">
-<h3>Email marketing</h3>
+<h3><img class="icon" src="/pages/portfolio/marketing.svg" alt="">Email marketing</h3>
 <p>Create, schedule, and send impactful email marketing campaigns that make a difference for you and your customers.</p>
 </div>
 </div>
