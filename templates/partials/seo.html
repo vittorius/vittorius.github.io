@@ -135,7 +135,7 @@
 
 <meta property="og:type" content="{{ seo_type }}" />
 <meta property="og:site_name" content="{{ config.title }}" />
-<meta property="og:title" content="{{ seo_title }}" />
+<meta property="og:title" content="{{ page.extra.og_title | default(value=seo_title) }}" />
 <meta property="og:description" content="{{ seo_desc }}" />
 <meta property="og:url" content="{{ seo_permalink | safe }}" />
 <meta property="og:locale" content="{{ config.extra.locale }}" />
