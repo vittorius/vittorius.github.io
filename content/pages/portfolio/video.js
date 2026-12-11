@@ -47,6 +47,52 @@ function watchPlayerSize(frame) {
   frame.addEventListener("load", listen);
 }
 
+// Fullscreen requests inside YouTube expose the iframe as the fullscreen
+// element in this document. Remember its wrapper before the browser clears it.
+let fullscreenVideo;
+let cancelVideoReturn;
+
+function handleFullscreenChange() {
+  const active = document.fullscreenElement || document.webkitFullscreenElement;
+  if (active) {
+    cancelVideoReturn?.();
+    fullscreenVideo = active.closest(".video-frame");
+    return;
+  }
+  if (!fullscreenVideo) return;
+  const target = fullscreenVideo;
+  fullscreenVideo = null;
+
+  // Mobile browsers can restore portrait layout and browser chrome after
+  // fullscreenchange. Follow those resizes briefly, until the user navigates.
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal, passive: true };
+  let pendingFrame;
+  function centerVideo() {
+    cancelAnimationFrame(pendingFrame);
+    pendingFrame = requestAnimationFrame(() => {
+      target.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+  }
+  function finish() {
+    listeners.abort();
+    cancelAnimationFrame(pendingFrame);
+    clearTimeout(timeout);
+    cancelVideoReturn = null;
+  }
+  const timeout = setTimeout(finish, 1000);
+  cancelVideoReturn = finish;
+  window.addEventListener("resize", centerVideo, options);
+  window.visualViewport?.addEventListener("resize", centerVideo, options);
+  for (const event of ["pointerdown", "wheel", "keydown"]) {
+    window.addEventListener(event, finish, options);
+  }
+  pendingFrame = requestAnimationFrame(centerVideo);
+}
+
+document.addEventListener("fullscreenchange", handleFullscreenChange);
+document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
+
 // The poster doubles as a direct YouTube link when JavaScript is unavailable.
 for (const poster of document.querySelectorAll("a[data-video]")) {
   poster.addEventListener("click", (event) => {
