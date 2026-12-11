@@ -10,7 +10,7 @@ description = "Viktor Zahorodnii’s engineering portfolio, with architectures, 
 <figure class="portrait"><img src="/pages/portfolio/viktor.jpg" width="1365" height="1365" alt="Viktor Zahorodnii"></figure>
 <div class="intro">
 <p>I’m a senior software engineer with 19 years of experience, now specializing in Rust for developer tools, AI infrastructure, and performance-critical systems.</p>
-<p>Throughout my career, I’ve worked with plenty of technologies and in many roles: a developer, a project researcher and starter, a tech lead.</p>
+<p class="career-summary">Throughout my career, I’ve worked with plenty of technologies and in many roles: a developer, a project researcher and starter, a tech lead.</p>
 <p>I’m comfortable with owning the entire lifecycle from requirements to production support.</p>
 <p class="contact-label">Contact me</p>
 <div class="socials">
