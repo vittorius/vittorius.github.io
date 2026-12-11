@@ -5,10 +5,10 @@ template = "portfolio.html"
 description = "Viktor Zahorodnii’s engineering portfolio, with architectures, demos, and results from Settings Sync, Lox Interpreter, Mailtrap, and Amazing Discoveries."
 
 [extra]
-html_title = "Portfolio"
-og_title = "Portfolio"
-og_site_name = "Portfolio"
-twitter_title = "Portfolio"
+html_title = "Viktor Zahorodnii portfolio"
+og_title = "Viktor Zahorodnii portfolio"
+og_site_name = "Viktor Zahorodnii portfolio"
+twitter_title = "Viktor Zahorodnii portfolio"
 og_image = "og/portfolio.png"
 og_image_alt = "Portrait of Viktor Zahorodnii, Senior Rust Software Engineer. Turning Complexity into Reliable Systems."
 +++
