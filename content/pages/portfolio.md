@@ -7,6 +7,8 @@ description = "Viktor Zahorodnii’s engineering portfolio, with architectures, 
 [extra]
 html_title = "Portfolio"
 og_title = "Portfolio"
+og_site_name = "Portfolio"
+twitter_title = "Portfolio"
 og_image = "og/portfolio.png"
 og_image_alt = "Portrait of Viktor Zahorodnii, Senior Rust Software Engineer. Turning Complexity into Reliable Systems."
 +++
