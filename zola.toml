@@ -43,6 +43,7 @@ author = "Viktor Zahorodnii"
 taxonomies = [{ name = "tags" }, { name = "categories" }]
 
 [markdown]
+external_links_target_blank = true
 # bottom_footnotes = false
 github_alerts = true
 render_emoji = true
