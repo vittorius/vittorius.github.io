@@ -85,7 +85,7 @@ h3, .slide-header > p { font-size: 1.333em; line-height: 1.22; }
 .socials { display: flex; align-items: center; justify-content: center; gap: 1.35em; margin-top: 1.15em; }
 .socials a { display: grid; place-items: center; min-height: 44px; min-width: 44px; }
 .socials .icon { width: 2.1em; }
-.portrait { grid-area: portrait; margin-top: 0.25em; }
+.portrait { grid-area: portrait; width: 75%; margin-top: 0.25em; }
 .portrait::after { content: ""; display: block; height: 1.16em; margin: 1.7em -1% 0; background: var(--accent); }
 
 .project-index {
@@ -189,7 +189,6 @@ dd { margin: 0.45em -0.8em 0; font-size: 1.16em; }
 
 @media (max-width: 64rem) {
   .cover { padding-block-start: 1.5rem; }
-  .portrait { width: 75%; }
   .cards .card {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
