@@ -1,15 +1,15 @@
 @font-face {
   font-family: "Hanken Grotesk";
-  src: url("hankengrotesk.ttf") format("truetype");
+  src: url("hankengrotesk.woff2") format("woff2");
   font-weight: 100 900;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
   font-family: Raleway;
-  src: url("raleway.ttf") format("truetype");
+  src: url("raleway.woff2") format("woff2");
   font-weight: 100 900;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
