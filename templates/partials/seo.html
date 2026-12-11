@@ -126,7 +126,7 @@
     less forgiving social scrapers. These values come from Zola, not from user
     input, so there is nothing to escape. Text values below deliberately do NOT
     use `| safe` -- a quote in a post title must stay escaped. -#}
-<title>{{ seo_title }}</title>
+<title>{{ page.extra.html_title | default(value=seo_title) }}</title>
 {%- if not seo_is_404 %}
 <link rel="canonical" href="{{ seo_permalink | safe }}" />
 {%- endif %}
