@@ -25,9 +25,11 @@
   --raised: #dedfdd;
   --border: #c4c5c1;
   --text: #232629;
+  --prose: #393e40;
   --muted: #52565a;
   --accent: #404a50;
   --control-border: #787d7e;
+  --glow: #c4c8cb66;
   --mono: "JetBrains Mono", monospace;
   scroll-padding-top: 5.5rem;
 }
@@ -37,7 +39,7 @@
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse 44rem 31rem at 78% 4rem, #c4c8cb66, transparent),
+    radial-gradient(ellipse 44rem 31rem at 78% 4rem, var(--glow), transparent),
     var(--canvas);
   color: var(--text);
   font:
@@ -276,6 +278,7 @@ h1 {
 }
 /* Each card pairs a saturated preview with a quieter reading surface. */
 #settings-sync {
+  --dots: #bba24c;
   --card: #fcf5d3;
   --raised: #f3df88;
   --accent: #644e0c;
@@ -298,6 +301,50 @@ h1 {
   --raised: #c8b6e3;
   --accent: #604181;
   --border: #c3add8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --canvas: #191a1b;
+    --card: #242628;
+    --raised: #303336;
+    --border: #484b4d;
+    --text: #efede7;
+    --prose: #d8d7d1;
+    --muted: #bfbdba;
+    --accent: #d1d7d9;
+    --control-border: #888b8d;
+    --glow: #484d513d;
+  }
+  #settings-sync {
+    --card: #302c20;
+    --raised: #4b4127;
+    --accent: #efda91;
+    --border: #655735;
+    --dots: #6b5c39;
+  }
+  #lox-interpreter {
+    --card: #352824;
+    --raised: #85482f;
+    --accent: #f5ad84;
+    --border: #71503e;
+  }
+  #mailtrap {
+    --card: #1d3027;
+    --raised: #276840;
+    --accent: #87e5a3;
+    --border: #3d664b;
+  }
+  #amazing-discoveries {
+    --card: #2d2836;
+    --raised: #605075;
+    --accent: #d5bcea;
+    --border: #5d516e;
+  }
+  .profile-links img,
+  .sync-node img {
+    filter: invert(1);
+  }
 }
 .project-card:focus-within {
   outline: 2px solid var(--accent);
@@ -323,7 +370,7 @@ h1 {
 }
 .sync-preview {
   background:
-    radial-gradient(circle, #bba24c 1px, transparent 1.3px) center / 14px 14px,
+    radial-gradient(circle, var(--dots) 1px, transparent 1.3px) center / 14px 14px,
     var(--raised);
 }
 .sync-node {
@@ -607,7 +654,7 @@ figcaption a {
   margin-top: 1rem;
 }
 .prose {
-  color: #393e40;
+  color: var(--prose);
   overflow-wrap: anywhere;
 }
 .prose > * + * {
