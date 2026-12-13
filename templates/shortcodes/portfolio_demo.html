@@ -1,8 +1,8 @@
 <figure class="video">
   <div class="video-frame">
-    <a class="play" href="https://www.youtube.com/watch?v={{ video }}" data-video="{{ video }}" aria-label="Play the {{ name }} demo">
+    <a class="play" href="https://www.youtube.com/watch?v={{ video }}" target="_blank" rel="noopener noreferrer" data-video="{{ video }}" aria-label="Play the {{ name }} demo">
       <img src="{{ get_url(path='pages/portfolio/' ~ poster) | safe }}" alt="" loading="lazy">
     </a>
   </div>
-  <figcaption><a href="https://www.youtube.com/watch?v={{ video }}">Watch on YouTube ↗</a></figcaption>
+  <figcaption><a href="https://www.youtube.com/watch?v={{ video }}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
 </figure>

@@ -14,7 +14,7 @@
   <div class="study-grid">
     <aside class="study-info">
       <ul class="tags" aria-label="Technologies">{% for tag in page.extra.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
-      <a href="{{ page.extra.link | safe }}">{{ page.extra.link_label }} ↗</a>
+      <a href="{{ page.extra.link | safe }}" target="_blank" rel="noopener noreferrer">{{ page.extra.link_label }} ↗</a>
     </aside>
     <div class="prose">{{ page.content | safe }}</div>
   </div>

@@ -3,7 +3,7 @@
   <figure>
     <blockquote><p>“{{ recommendation.quote }}”</p></blockquote>
     <figcaption>
-      <a href="{{ recommendation.profile }}">{{ recommendation.author }}</a>
+      <a href="{{ recommendation.profile }}" target="_blank" rel="noopener noreferrer">{{ recommendation.author }}</a>
       <time datetime="{{ recommendation.date }}">{{ recommendation.date | date(format="%b %Y") }}</time>
     </figcaption>
   </figure>
