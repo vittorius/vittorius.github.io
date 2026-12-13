@@ -22,6 +22,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v6.0.1
         with:
+          ref: ${{ github.sha }} # Commit selected by --ref on dispatch, or pushed to gh-pages
           submodules: recursive # pulls themes/zola-pickles
 
       - name: Build Zola + upload Pages artifact
