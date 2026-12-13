@@ -78,3 +78,8 @@ og_image_alt = "About Viktor Zahorodnii, a software engineer from Ukraine"
 locale = "en_US"
 
 copyright = "© 2026 Viktor Zahorodnii"
+
+# Bump this whenever the site CSS changes (style.css, giallo-*.css,
+# portfolio.css) so returning visitors fetch the new version instead of a
+# cached one after re-deployments.
+cache_buster = "1"

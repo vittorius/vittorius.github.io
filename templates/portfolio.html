@@ -8,7 +8,7 @@
     {% include "partials/seo.html" %}
     <link rel="icon" href="{{ get_url(path='favicon.svg') | safe }}" type="image/svg+xml">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ get_url(path='fonts/portfolio/geist.woff2') | safe }}">
-    <link rel="stylesheet" href="{{ get_url(path='pages/portfolio/portfolio.css') | safe }}">
+    <link rel="stylesheet" href="{{ get_url(path='pages/portfolio/portfolio.css') | safe }}?v={{ config.extra.cache_buster }}">
     {% block scripts %}{% endblock scripts %}
   </head>
   <body>
