@@ -1,0 +1,11 @@
+<div class="recommendation-grid">
+  {% for recommendation in recommendations %}
+  <figure>
+    <blockquote><p>“{{ recommendation.quote }}”</p></blockquote>
+    <figcaption>
+      <a href="{{ recommendation.profile }}">{{ recommendation.author }}</a>
+      <time datetime="{{ recommendation.date }}">{{ recommendation.date | date(format="%b %Y") }}</time>
+    </figcaption>
+  </figure>
+  {% endfor %}
+</div>

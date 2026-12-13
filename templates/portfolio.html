@@ -64,6 +64,19 @@
           {% endfor %}
         </div>
       </section>
+      <section id="recommendations" aria-labelledby="recommendations-heading">
+        <h2 class="section-title" id="recommendations-heading">Recommendations</h2>
+        {% set recommendations = page.extra.recommendations | slice(end=3) %}
+        {% include "partials/portfolio_recommendations.html" %}
+        {% if page.extra.recommendations | length > 3 %}
+        <details>
+          <summary>More recommendations</summary>
+          {% set recommendations = page.extra.recommendations | slice(start=3) %}
+          {% include "partials/portfolio_recommendations.html" %}
+        </details>
+        {% endif %}
+        <a class="back" href="https://www.linkedin.com/in/vittorius/details/recommendations/">Read recommendations on LinkedIn ↗</a>
+      </section>
       <section id="writing" aria-labelledby="writing-heading">
         <h2 class="section-title" id="writing-heading">Technical writing</h2>
         {% set rust = get_taxonomy_term(kind="tags", term="rust") %}

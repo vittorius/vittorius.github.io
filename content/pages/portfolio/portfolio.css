@@ -561,8 +561,39 @@ h1 {
   color: var(--muted);
   font: 0.68rem/1.55 var(--mono);
 }
+#recommendations,
 #writing {
   margin: 3.75rem 0;
+}
+.recommendation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
+  margin-block: 1.25rem;
+}
+#recommendations summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+}
+#recommendations details {
+  margin-block: 1.5rem;
+}
+#recommendations figure {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--border);
+}
+#recommendations blockquote {
+  margin: 0;
+  color: var(--prose);
+}
+#recommendations time {
+  display: block;
+  margin-top: 0.2rem;
+}
+#recommendations figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
 }
 .writing-link {
   display: flex;
@@ -812,6 +843,7 @@ figcaption a {
   .study-header .eyebrow {
     margin-top: 1.5rem;
   }
+  #recommendations,
   #writing {
     margin: 2.5rem 0;
   }
