@@ -203,6 +203,14 @@ def portfolio_card(page):
         main.wrap { width: 100%; }
         .hero { height: 630px; padding: 60px 72px; column-gap: 44px; }
         .hero h1 { font-size: 92px; line-height: .98; margin-block: 20px; }
+        .hero h1::after {
+            content: "Turning Complexity into Reliable Systems";
+            display: block;
+            margin-top: 28px;
+            color: var(--muted);
+            font: 400 28px/1.35 Inter, sans-serif;
+            letter-spacing: normal;
+        }
         .hero .role { font-size: 16px; }
         .hero .portrait { width: 336px; }
         .hero .portrait figcaption { font-size: 12px; }
