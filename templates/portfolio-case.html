@@ -1,0 +1,23 @@
+{% extends "portfolio.html" %}
+{% block scripts %}{% if page.extra.layout != "screenshot" %}<script defer src="{{ get_url(path='pages/portfolio/video.js') | safe }}"></script>{% endif %}{% endblock scripts %}
+{% block portfolio_content %}
+<article class="study">
+  <header class="study-header">
+    <a class="back" href="{{ home | safe }}#{{ page.slug }}">← Selected work</a>
+    <p class="eyebrow">{{ page.extra.kind }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.extra.metrics %}
+    <dl class="metrics">{% for metric in page.extra.metrics %}<div><dt>{{ metric.value }}</dt><dd>{{ metric.label }}</dd></div>{% endfor %}</dl>
+    {% if page.extra.period %}<p class="period">{{ page.extra.period }}</p>{% endif %}
+    {% else %}<p class="lead">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="study-grid">
+    <aside class="study-info">
+      <ul class="tags" aria-label="Technologies">{% for tag in page.extra.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+      <a href="{{ page.extra.link | safe }}">{{ page.extra.link_label }} ↗</a>
+    </aside>
+    <div class="prose">{{ page.content | safe }}</div>
+  </div>
+  <a class="back" href="{{ home | safe }}#work">← All projects</a>
+</article>
+{% endblock portfolio_content %}

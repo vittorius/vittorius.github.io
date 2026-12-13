@@ -1,0 +1,19 @@
+{% if project.extra.layout == "sync" %}
+<div class="preview sync-preview" aria-hidden="true">
+  <div class="sync-node"><span class="file-icon">{ }</span><span>settings.json</span></div>
+  <div class="sync-path"><span>sync</span><i></i><i></i></div>
+  <div class="sync-node"><img src="{{ get_url(path='pages/portfolio/github.svg') | safe }}" alt=""><span>GitHub Gist</span></div>
+</div>
+{% elif project.extra.layout == "lox" %}
+<div class="preview lox-preview" aria-hidden="true">
+  <div class="terminal">
+    <div class="terminal-bar"><i></i><i></i><i></i><span>lox — repl</span></div>
+    <code><b>›</b> <em>var</em> language = <strong>"Lox"</strong>;<br><b>›</b> <em>print</em> language;<br>Lox<br><b>›</b> <i class="cursor"></i></code>
+  </div>
+</div>
+{% else %}
+<div class="preview screen-preview">
+  {% set thumb = resize_image(path='pages/portfolio/' ~ project.extra.image, width=900, op='fit_width', format='webp', quality=84) %}
+  <img src="{{ thumb.url | safe }}" alt="" loading="lazy" width="{{ thumb.width }}" height="{{ thumb.height }}">
+</div>
+{% endif %}

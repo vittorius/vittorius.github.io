@@ -4,13 +4,78 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ get_url(path='pages/portfolio/raleway.woff2') | safe }}">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ get_url(path='pages/portfolio/hankengrotesk.woff2') | safe }}">
     {% include "partials/seo.html" %}
+    <link rel="icon" href="{{ get_url(path='favicon.svg') | safe }}" type="image/svg+xml">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ get_url(path='fonts/portfolio/geist.woff2') | safe }}">
     <link rel="stylesheet" href="{{ get_url(path='pages/portfolio/portfolio.css') | safe }}">
-    <script defer src="{{ get_url(path='pages/portfolio/video.js') | safe }}"></script>
+    {% block scripts %}{% endblock scripts %}
   </head>
   <body>
-    <main>{{ page.content | safe }}</main>
+    {% set home = get_url(path='@/pages/portfolio.md') %}
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" aria-label="Viktor Zahorodnii portfolio" href="{{ home | safe }}"><span class="monogram" aria-hidden="true">vz<span>.</span></span><span>Viktor Zahorodnii</span></a>
+        <nav aria-label="Portfolio">
+          <a href="{{ home | safe }}#work">Work</a>
+          <a href="{{ home | safe }}#writing">Writing</a>
+          <a href="{{ home | safe }}#contact">Contact</a>
+          <a class="download" href="{{ get_url(path='viktor-zahorodnii-cv.pdf') | safe }}" download><span aria-hidden="true">↓</span> Download CV</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      {% block portfolio_content %}
+      <section class="hero" aria-labelledby="name">
+        <div>
+          <p class="eyebrow role">Senior Rust Engineer</p>
+          <h1 id="name">Viktor Zahorodnii</h1>
+          <div class="intro">{{ page.content | safe }}</div>
+          <div class="profile-links">
+            <a href="https://github.com/vittorius"><img alt="" src="{{ get_url(path='pages/portfolio/github.svg') | safe }}">GitHub</a>
+            <a href="https://www.linkedin.com/in/vittorius/"><img alt="" src="{{ get_url(path='pages/portfolio/linkedin.svg') | safe }}">LinkedIn</a>
+            <a href="mailto:post.vittorius@gmail.com"><img alt="" src="{{ get_url(path='pages/portfolio/email.svg') | safe }}">Email</a>
+            <a href="https://vittorius.dev"><img alt="" src="{{ get_url(path='pages/portfolio/web.svg') | safe }}">Website</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          {% set portrait = resize_image(path='pages/portfolio/viktor.jpg', width=560, height=560, op='fill', format='webp', quality=86) %}
+          <img src="{{ portrait.url | safe }}" width="560" height="560" alt="Viktor Zahorodnii">
+          <figcaption>Ukraine</figcaption>
+        </figure>
+      </section>
+      <section id="work" aria-labelledby="work-heading">
+        <h2 class="section-title" id="work-heading">Selected work</h2>
+        <div class="work-grid">
+          {% set projects = get_section(path="pages/portfolio/_index.md") %}
+          {% for project in projects.pages %}
+          <article class="project-card" id="{{ project.slug }}">
+            <a href="{{ project.permalink | safe }}" aria-labelledby="{{ project.slug }}-title">
+              {% include "partials/portfolio_preview.html" %}
+              <div class="card-copy">
+                <p class="eyebrow">{{ project.extra.kind }}</p>
+                <h3 id="{{ project.slug }}-title">{{ project.title }} <span class="card-arrow" aria-hidden="true">↗</span></h3>
+                <p>{{ project.description }}</p>
+                <ul class="tags" aria-label="Technologies">{% for tag in project.extra.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+              </div>
+            </a>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+      <section id="writing" aria-labelledby="writing-heading">
+        <h2 class="section-title" id="writing-heading">Technical writing</h2>
+        {% set rust = get_taxonomy_term(kind="tags", term="rust") %}
+        {% for post in rust.pages | slice(end=3) %}
+        <a class="writing-link" href="{{ post.permalink | safe }}"><div><time datetime="{{ post.date }}">{{ post.date | date(format="%b %Y") }}</time><h3>{{ post.title }}</h3><p>{{ post.description }}</p></div><span aria-hidden="true">↗</span></a>
+        {% endfor %}
+        <a class="back all-posts" href="{{ get_url(path='@/_index.md') | safe }}">All blog posts →</a>
+      </section>
+      {% endblock portfolio_content %}
+    </main>
+    <footer id="contact" class="wrap">
+      <h2>Contact</h2>
+      <a href="mailto:post.vittorius@gmail.com">post.vittorius@gmail.com <span aria-hidden="true">↗</span></a>
+    </footer>
   </body>
 </html>
