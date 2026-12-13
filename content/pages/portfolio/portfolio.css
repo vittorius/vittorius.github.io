@@ -17,17 +17,17 @@
   font-display: swap;
 }
 
-/* The portfolio has its own dark canvas, independent of the blog theme. */
+/* The portfolio has its own palette, independent of the blog theme. */
 :root {
-  color-scheme: dark;
-  --canvas: #0b0d16;
-  --card: #121622;
-  --raised: #191f2e;
-  --border: #282f40;
-  --text: #e6edf3;
-  --muted: #a0adbe;
-  --accent: #22d3ee;
-  --rust: #f48c66;
+  color-scheme: light;
+  --canvas: #eeede9;
+  --card: #f6f5f1;
+  --raised: #dedfdd;
+  --border: #c4c5c1;
+  --text: #232629;
+  --muted: #52565a;
+  --accent: #404a50;
+  --control-border: #787d7e;
   --mono: "JetBrains Mono", monospace;
   scroll-padding-top: 5.5rem;
 }
@@ -37,7 +37,7 @@
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse 44rem 31rem at 78% 4rem, #10202a80, transparent),
+    radial-gradient(ellipse 44rem 31rem at 78% 4rem, #c4c8cb66, transparent),
     var(--canvas);
   color: var(--text);
   font:
@@ -123,9 +123,9 @@ footer a {
 .monogram {
   display: inline-block;
   padding: 0.28rem 0.4rem 0.34rem;
-  border: 1px solid #27515e;
+  border: 1px solid var(--border);
   border-radius: 0.45rem;
-  background: #13232b;
+  background: var(--raised);
   color: var(--text);
   font: 650 1.03rem/1.15 var(--mono);
   letter-spacing: -0.1em;
@@ -145,8 +145,8 @@ nav > a,
 .download {
   gap: 0.5em;
   padding: 0.45rem 0.85rem;
-  border: 1px solid #37606c;
-  background: #12202a;
+  border: 1px solid var(--control-border);
+  background: var(--raised);
   border-radius: 0.45rem;
   color: var(--text);
 }
@@ -228,7 +228,7 @@ h1 {
   content: "";
   position: absolute;
   inset: 0.6rem -0.6rem -0.6rem 0.6rem;
-  border: 1px solid #36535e;
+  border: 1px solid var(--control-border);
   border-radius: 0.65rem;
   z-index: -1;
 }
@@ -274,12 +274,37 @@ h1 {
   border-radius: 0.85rem;
   background: var(--card);
 }
+/* Each card pairs a saturated preview with a quieter reading surface. */
+#settings-sync {
+  --card: #fcf5d3;
+  --raised: #f3df88;
+  --accent: #644e0c;
+  --border: #d9c478;
+}
+#lox-interpreter {
+  --card: #f8dfcf;
+  --raised: #c56c42;
+  --accent: #803918;
+  --border: #ce9d80;
+}
+#mailtrap {
+  --card: #dff2df;
+  --raised: #50cf78;
+  --accent: #175536;
+  --border: #8ac49b;
+}
+#amazing-discoveries {
+  --card: #ece5f6;
+  --raised: #c8b6e3;
+  --accent: #604181;
+  --border: #c3add8;
+}
 .project-card:focus-within {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .project-card:hover {
-  border-color: #435767;
+  border-color: var(--accent);
 }
 .project-card a {
   display: flex;
@@ -298,8 +323,8 @@ h1 {
 }
 .sync-preview {
   background:
-    radial-gradient(circle, #28434b 1px, transparent 1.3px) center / 14px 14px,
-    linear-gradient(110deg, #11242c, #142e38 50%, #102029);
+    radial-gradient(circle, #bba24c 1px, transparent 1.3px) center / 14px 14px,
+    var(--raised);
 }
 .sync-node {
   min-width: 5.9rem;
@@ -308,12 +333,12 @@ h1 {
   justify-items: center;
   align-content: center;
   gap: 0.5rem;
-  border: 1px solid #355460;
+  border: 1px solid var(--control-border);
   border-radius: 0.5rem;
-  background: #13232d;
-  color: #c9e0e7;
+  background: var(--card);
+  color: var(--text);
   font-size: 0.67rem;
-  box-shadow: 0 6px 16px #070c1380;
+  box-shadow: 0 4px 10px #594a1826;
 }
 .sync-node img,
 .file-icon {
@@ -334,7 +359,7 @@ h1 {
   bottom: 100%;
   width: 100%;
   text-align: center;
-  color: #93cad1;
+  color: var(--accent);
   font-size: 0.62rem;
 }
 .sync-path i {
@@ -342,7 +367,7 @@ h1 {
   position: relative;
   height: 1px;
   margin: 0.38rem 0.25rem;
-  background: #5297a3;
+  background: var(--accent);
 }
 .sync-path i::after {
   content: "";
@@ -351,7 +376,7 @@ h1 {
   top: -2px;
   width: 4px;
   height: 4px;
-  border: solid #5297a3;
+  border: solid var(--accent);
   border-width: 1px 1px 0 0;
   transform: rotate(45deg);
 }
@@ -360,16 +385,18 @@ h1 {
 }
 .lox-preview {
   background:
-    radial-gradient(ellipse at 50% 110%, #53382f, transparent 75%),
-    repeating-linear-gradient(135deg, #352a2880 0 1px, transparent 1px 8px),
-    #211e22;
+    repeating-linear-gradient(135deg, #713d262b 0 1px, transparent 1px 8px),
+    var(--raised);
 }
 .terminal {
+  --text: #f3e8e2;
+  --muted: #d5c4bb;
+  --rust: #f5a077;
   width: min(71%, 21rem);
-  background: #13141c;
-  border: 1px solid #514044;
+  background: #282422;
+  border: 1px solid #75462e;
   border-radius: 0.5rem;
-  box-shadow: 0 0.7rem 1.4rem #100d1380;
+  box-shadow: 0 0.5rem 1.1rem #54271344;
   transform: rotate(-2deg);
 }
 .terminal-bar {
@@ -377,15 +404,15 @@ h1 {
   align-items: center;
   gap: 0.28rem;
   padding: 0.38rem 0.65rem;
-  background: #242127;
+  background: #3b332f;
   border-radius: 0.5rem 0.5rem 0 0;
-  border-bottom: 1px solid #40363c;
+  border-bottom: 1px solid #63534b;
 }
 .terminal-bar i {
   width: 0.34rem;
   height: 0.34rem;
   border-radius: 50%;
-  background: #826b69;
+  background: #9c8171;
 }
 .terminal-bar i:first-child {
   background: var(--rust);
@@ -393,23 +420,23 @@ h1 {
 .terminal-bar span {
   margin-left: 0.4rem;
   font-size: 0.62rem;
-  color: #c2b4b4;
+  color: var(--muted);
 }
 .terminal code {
   display: block;
   padding: 0.55rem 0.85rem;
-  color: #d9dce2;
+  color: var(--text);
   font: 400 clamp(0.68rem, 1vw, 0.82rem)/1.5 var(--mono);
 }
 .terminal code b {
-  color: #8a929e;
+  color: var(--muted);
 }
 .terminal code em {
   color: var(--rust);
   font-style: normal;
 }
 .terminal code strong {
-  color: #aed4c4;
+  color: #c8cea7;
   font-weight: 400;
 }
 .cursor {
@@ -439,8 +466,9 @@ h1 {
 .card-copy .eyebrow {
   font-size: 0.65rem;
 }
-#lox-interpreter .eyebrow {
-  color: var(--rust);
+.card-copy .tags li,
+.card-arrow {
+  color: var(--accent);
 }
 .card-copy h3,
 .writing-link h3 {
@@ -456,7 +484,6 @@ h1 {
   margin: 0.32rem 0 0.5rem;
 }
 .card-arrow {
-  color: var(--muted);
   font: 400 1.2rem var(--mono);
 }
 .project-card a:hover .card-arrow,
@@ -484,7 +511,7 @@ h1 {
   padding: 0.16rem 0.5rem;
   border: 1px solid var(--border);
   border-radius: 0.3rem;
-  color: #b5c0d0;
+  color: var(--muted);
   font: 0.68rem/1.55 var(--mono);
 }
 #writing {
@@ -580,7 +607,7 @@ figcaption a {
   margin-top: 1rem;
 }
 .prose {
-  color: #c3cddb;
+  color: #393e40;
   overflow-wrap: anywhere;
 }
 .prose > * + * {
