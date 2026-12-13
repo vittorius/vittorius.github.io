@@ -229,6 +229,17 @@ after changing the About page opening or site styling. With uv, Zola, and a
 running Docker daemon, the script captures the rendered `/about/` page in
 light mode and saves the 1200×630 image to `static/og-default.png`.
 
+**Before every push from a branch matching `portfolio*`:**
+
+1. Commit the portfolio changes, then run `./generate-og.py --portfolio` from
+   the repository root to capture the current portfolio hero.
+2. Inspect the 1200×630 preview at `static/og/portfolio.png`. Stage the image
+   with `git add -- static/og/portfolio.png` and commit it separately with
+   `git commit --only -m "Refresh portfolio OG preview" -- static/og/portfolio.png`.
+   If regeneration produces identical bytes, the current image is already in Git.
+3. Push the branch only after verifying that the freshly generated image is
+   committed.
+
 ## Content conventions
 
 - **Every article must begin with a prose paragraph after its front matter,**

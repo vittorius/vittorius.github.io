@@ -31,6 +31,8 @@ ROOT = Path(__file__).resolve().parent
 BASE = "http://127.0.0.1:1111"
 DEFAULT_PAGE = "pages/about.md"
 DEFAULT_IMAGE = ROOT / "static" / "og-default.png"
+PORTFOLIO_PAGE = "pages/portfolio.md"
+PORTFOLIO_IMAGE = ROOT / "static" / "og" / "portfolio.png"
 VERSION = "1.58.0"
 DOCKERFILE = f"""FROM mcr.microsoft.com/playwright:v{VERSION}-noble
 RUN npm install --prefix /opt/og --no-audit --no-fund playwright@{VERSION}
@@ -192,16 +194,37 @@ def browser_server(stack):
     raise Error("Timed out starting Playwright:\n" + logs.stdout + logs.stderr)
 
 
+def portfolio_card(page):
+    hero = page.locator("main .hero")
+    hero.locator("h1").wait_for()
+    # Frame the live headline and portrait for a thumbnail-sized reading surface.
+    page.add_style_tag(content="""
+        .site-header, .hero .intro, .hero .profile-links { display: none; }
+        main.wrap { width: 100%; }
+        .hero { height: 630px; padding: 60px 72px; column-gap: 44px; }
+        .hero h1 { font-size: 92px; line-height: .98; margin-block: 20px; }
+        .hero .role { font-size: 16px; }
+        .hero .portrait { width: 336px; }
+        .hero .portrait figcaption { font-size: 12px; }
+    """)
+    hero.locator(".portrait img").evaluate("img => img.decode()")
+    page.evaluate("document.fonts.ready")
+    return hero.screenshot(type="png", animations="disabled")
+
+
 def screenshot(endpoint, url, source_path):
     with sync_playwright() as playwright:
         browser = playwright.chromium.connect(endpoint, expose_network="<loopback>", timeout=30000)
         try:
+            scheme = "dark" if source_path == PORTFOLIO_PAGE else "light"
             context = browser.new_context(viewport={"width": 1200, "height": 900},
-                                          device_scale_factor=1, color_scheme="light", reduced_motion="reduce")
+                                          device_scale_factor=1, color_scheme=scheme, reduced_motion="reduce")
             page = context.new_page()
             response = page.goto(url, wait_until="load", timeout=45000)
             if response is None or response.status != 200:
                 raise Error(f"Page did not return HTTP 200: {url}")
+            if source_path == PORTFOLIO_PAGE:
+                return portfolio_card(page)
             article = page.locator("article.p-article")
             if article.get_attribute("data-source-path") != source_path:
                 raise Error(f"The rendered page does not match {source_path}.")
@@ -291,6 +314,7 @@ def main():
         epilog="""Examples:
   ./generate-og.py 2026-12-07-data-structures-design-in-rust.md
   ./generate-og.py --default
+  ./generate-og.py --portfolio
 
 Requires uv, Zola, and a running Docker daemon. uv installs the pinned Python
 dependencies automatically. The first run builds/downloads a cached Docker image
@@ -300,6 +324,7 @@ recreates it. No host browser installation or permanent service is needed.
 Reuses this site's server on port 1111, or temporarily starts Zola. Saves a light
 1200x630 article crop under static/og/ and configures [extra] in the article.
 With --default, saves the About page crop to static/og-default.png.
+With --portfolio, saves the portfolio hero to static/og/portfolio.png.
 Regenerate after changing the source page opening or site styling. Generated images
 are intended to be committed; this script does not deploy or change branches.
 """)
@@ -307,6 +332,7 @@ are intended to be committed; this script does not deploy or change branches.
     source.add_argument("article", nargs="?",
                         help="Markdown filename inside content/, optionally prefixed with content/")
     source.add_argument("--default", action="store_true", help="Regenerate the site-wide preview from About")
+    source.add_argument("--portfolio", action="store_true", help="Regenerate the portfolio share card")
     args = parser.parse_args()
     from contextlib import ExitStack
 
@@ -315,8 +341,8 @@ are intended to be committed; this script does not deploy or change branches.
 
     signal.signal(signal.SIGTERM, interrupt)
     try:
-        if args.default:
-            source_path = DEFAULT_PAGE
+        if args.default or args.portfolio:
+            source_path = PORTFOLIO_PAGE if args.portfolio else DEFAULT_PAGE
             draft = False
         else:
             article, original, text, match, metadata = article_input(args.article)
@@ -325,12 +351,13 @@ are intended to be committed; this script does not deploy or change branches.
         ensure_image()
         with ExitStack() as stack:
             ensure_site(stack, draft)
-            url = find_page(source_path)
-            print(f"Capturing {url} in light mode...", flush=True)
+            url = BASE + "/portfolio/" if args.portfolio else find_page(source_path)
+            print(f"Capturing {url}...", flush=True)
             png = screenshot(browser_server(stack), url, source_path)
-            if args.default:
-                atomic_write(DEFAULT_IMAGE, png)
-                print(f"Saved {DEFAULT_IMAGE.relative_to(ROOT)} (1200×630)")
+            if args.default or args.portfolio:
+                destination = PORTFOLIO_IMAGE if args.portfolio else DEFAULT_IMAGE
+                atomic_write(destination, png)
+                print(f"Saved {destination.relative_to(ROOT)} (1200×630)")
             else:
                 save(article, original, text, match, metadata, png)
     except KeyboardInterrupt:

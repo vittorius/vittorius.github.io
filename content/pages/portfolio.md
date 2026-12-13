@@ -10,7 +10,7 @@ og_title = "Viktor Zahorodnii portfolio"
 og_site_name = "Viktor Zahorodnii portfolio"
 twitter_title = "Viktor Zahorodnii portfolio"
 og_image = "og/portfolio.png"
-og_image_alt = "Portrait of Viktor Zahorodnii, Senior Rust Software Engineer. Turning Complexity into Reliable Systems."
+og_image_alt = "Viktor Zahorodnii, Senior Rust Engineer, alongside his portrait labeled Ukraine."
 +++
 
 I’m a senior software engineer with 19 years of experience, now specializing in Rust for developer tools, AI infrastructure, and performance-critical systems.<br>

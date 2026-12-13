@@ -94,7 +94,7 @@ class ArticleTests(unittest.TestCase):
             pages = {og.BASE + "/sitemap.xml": sitemap,
                      og.BASE + path: f'<article data-source-path="{self.article.name}">'}
             with patch.object(og, "fetch", side_effect=pages.__getitem__):
-                self.assertEqual(og.find_article(self.article.name), og.BASE + path)
+                self.assertEqual(og.find_page(self.article.name), og.BASE + path)
 
     def test_rebuilds_deleted_docker_image(self):
         from subprocess import CompletedProcess
