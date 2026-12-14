@@ -72,18 +72,10 @@ can drop it) sets `light-mode`/`dark-mode` on `<html>` before first paint to
 avoid a flash. `templates/partials/header_menu.html` renders the switcher as
 the last menu item, separated by a vertical bar, with a "Theme" label and the
 sun/moon icon. Click handlers sit at the end of `<body>`. The
-choice persists in `localStorage["theme"]` (Hook used `sessionStorage`), falling
-back to `prefers-color-scheme`. Icons are `static/{dark,light}_mode.svg`, copied
-from Hook — their hardcoded fills are correct by construction, since the black
-moon only renders in light mode and the white sun only in dark.
-
-**The saved choice expires after 6 hours.** `setTheme` also writes
-`localStorage["theme_saved_at"] = Date.now()`, and the head script clears both
-keys (reverting to `prefers-color-scheme`) when `theme_saved_at` is missing or
-older than 6h. Every explicit toggle refreshes the timestamp, so only 6h of
-inactivity resets the choice; a legacy `theme` value with no timestamp is
-treated as stale and cleared on first load. The check lives in the pre-paint
-head script so the revert applies before first paint (no flash).
+choice persists in `sessionStorage["theme"]` only for the life of the current
+tab, falling back to `prefers-color-scheme`. Icons are `static/{dark,light}_mode.svg`,
+copied from Hook — their hardcoded fills are correct by construction, since the
+black moon only renders in light mode and the white sun only in dark.
 
 **Code blocks follow the toggle.** Zola 0.22.1 uses class-based Giallo
 highlighting with the local `highlighting/nano-light.json` TextMate theme in
