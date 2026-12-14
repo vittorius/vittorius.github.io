@@ -6,8 +6,6 @@
 """Generate a social sharing screenshot from a locally rendered Zola page."""
 
 import argparse
-import hashlib
-import os
 from pathlib import Path
 import re
 import shutil
@@ -26,6 +24,8 @@ import xml.etree.ElementTree as ET
 import tomlkit
 from playwright.sync_api import sync_playwright
 
+from browser_capture import Error, atomic_write, browser_server, ensure_image
+
 
 ROOT = Path(__file__).resolve().parent
 BASE = "http://127.0.0.1:1111"
@@ -33,16 +33,6 @@ DEFAULT_PAGE = "pages/about.md"
 DEFAULT_IMAGE = ROOT / "static" / "og-default.png"
 PORTFOLIO_PAGE = "pages/portfolio.md"
 PORTFOLIO_IMAGE = ROOT / "static" / "og" / "portfolio.png"
-VERSION = "1.58.0"
-DOCKERFILE = f"""FROM mcr.microsoft.com/playwright:v{VERSION}-noble
-RUN npm install --prefix /opt/og --no-audit --no-fund playwright@{VERSION}
-CMD ["/opt/og/node_modules/.bin/playwright", "run-server", "--host", "0.0.0.0", "--port", "3000"]
-"""
-IMAGE = "zola-og-playwright:" + hashlib.sha256(DOCKERFILE.encode()).hexdigest()[:12]
-
-
-class Error(Exception):
-    pass
 
 
 class PageInfo(HTMLParser):
@@ -97,22 +87,6 @@ def article_input(value):
     if metadata.get("render", True) is False or metadata.get("redirect_to"):
         raise Error("The article must render a page, rather than redirect or disable rendering.")
     return article, raw, text, match, metadata
-
-
-def run(command, **kwargs):
-    return subprocess.run(command, check=True, timeout=kwargs.pop("timeout", 600), **kwargs)
-
-
-def ensure_image():
-    if not shutil.which("docker"):
-        raise Error("Docker is required. Install Docker Desktop and start its daemon.")
-    result = subprocess.run(["docker", "info"], capture_output=True, text=True, timeout=20)
-    if result.returncode:
-        raise Error("Docker is unavailable. Start its daemon.\n" + result.stderr.strip())
-    exists = subprocess.run(["docker", "image", "inspect", IMAGE], capture_output=True, timeout=20)
-    if exists.returncode:
-        print("Building the cached Playwright image (first run may take several minutes)...", flush=True)
-        run(["docker", "build", "-t", IMAGE, "-"], input=DOCKERFILE, text=True, timeout=1800)
 
 
 def ensure_site(stack, draft):
@@ -173,25 +147,6 @@ def find_page(source_path):
         "current templates are running and the article is rendered and included in the sitemap. "
         "For a draft, restart the existing server with --drafts."
     )
-
-
-def browser_server(stack):
-    name = f"zola-og-{os.getpid()}-{os.urandom(4).hex()}"
-
-    def stop():
-        subprocess.run(["docker", "rm", "-f", name], capture_output=True, timeout=30)
-
-    stack.callback(stop)
-    run(["docker", "run", "-d", "--rm", "--init", "--shm-size=1g", "--name", name,
-         "-p", "127.0.0.1::3000", IMAGE], stdout=subprocess.DEVNULL)
-    port = run(["docker", "port", name, "3000/tcp"], capture_output=True, text=True).stdout.strip().rsplit(":", 1)[1]
-    deadline = time.monotonic() + 60
-    while time.monotonic() < deadline:
-        logs = subprocess.run(["docker", "logs", name], capture_output=True, text=True, timeout=10)
-        if "Listening on" in logs.stdout + logs.stderr:
-            return f"ws://127.0.0.1:{port}/"
-        time.sleep(0.25)
-    raise Error("Timed out starting Playwright:\n" + logs.stdout + logs.stderr)
 
 
 def portfolio_card(page):
@@ -276,17 +231,6 @@ def screenshot(endpoint, url, source_path):
                                    animations="disabled", timeout=30000)
         finally:
             browser.close()
-
-
-def atomic_write(path, data):
-    descriptor, temporary = tempfile.mkstemp(prefix=".og-", dir=path.parent)
-    try:
-        with os.fdopen(descriptor, "wb") as file:
-            file.write(data)
-        os.chmod(temporary, path.stat().st_mode & 0o777 if path.exists() else 0o644)
-        os.replace(temporary, path)
-    finally:
-        Path(temporary).unlink(missing_ok=True)
 
 
 def save(article, original, text, match, metadata, png):

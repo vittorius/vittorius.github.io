@@ -8,6 +8,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import browser_capture
+
 
 spec = importlib.util.spec_from_file_location("generate_og", Path(__file__).resolve().parents[1] / "generate-og.py")
 og = importlib.util.module_from_spec(spec)
@@ -98,11 +100,11 @@ class ArticleTests(unittest.TestCase):
 
     def test_rebuilds_deleted_docker_image(self):
         from subprocess import CompletedProcess
-        with patch.object(og.shutil, "which", return_value="docker"), \
-             patch.object(og.subprocess, "run", side_effect=[CompletedProcess([], 0), CompletedProcess([], 1)]), \
-             patch.object(og, "run") as build:
-            og.ensure_image()
-        self.assertEqual(build.call_args.args[0], ["docker", "build", "-t", og.IMAGE, "-"])
+        with patch.object(browser_capture.shutil, "which", return_value="docker"), \
+             patch.object(browser_capture.subprocess, "run", side_effect=[CompletedProcess([], 0), CompletedProcess([], 1)]), \
+             patch.object(browser_capture, "run") as build:
+            browser_capture.ensure_image()
+        self.assertEqual(build.call_args.args[0], ["docker", "build", "-t", browser_capture.IMAGE, "-"])
 
 
 if __name__ == "__main__":
